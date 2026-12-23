@@ -1,0 +1,208 @@
+{
+  "testTimestamp": "2026-12-23T06:55:03.045Z",
+  "isolatedTempDirectory": "C:\\Users\\Yashini\\AppData\\Local\\Temp\\nightguard-tirion-smoke-N2Cz6e",
+  "tirionExecutable": "tirion",
+  "tirionVersion": "tirion 0.5.0.983+a793bae22837",
+  "command": "tirion --cd C:\\Users\\Yashini\\AppData\\Local\\Temp\\nightguard-tirion-smoke-N2Cz6e --build-provider-profile ollama --build-base-model qwen2.5-coder:3b --mode ask --prompt-permission-mode fail-on-ask --no-subagents --no-memory-auto-save --ephemeral --format result-json --timeout 120 --prompt \"<prompt omitted; see promptSummary>\"",
+  "promptSummary": "Non-mutating ask-mode JSON repair request for src/repair-fixture.ts failing tests/repair-fixture.test.ts",
+  "providerRequested": "ollama",
+  "modelRequested": "qwen2.5-coder:3b",
+  "providerReported": "ollama",
+  "modelReported": "qwen2.5-coder:3b",
+  "sessionId": "sess_10ac33e63e0f4191",
+  "genuineTirionExecution": true,
+  "ollamaFallbackOccurred": false,
+  "exitCode": 0,
+  "resultJsonExitCode": 0,
+  "durationMs": 18034,
+  "tirionOutcome": {
+    "status": "completed"
+  },
+  "tirionUsage": {
+    "pricing_status": [
+      {
+        "provider": "ollama",
+        "provider_profile": "ollama",
+        "model": "qwen2.5-coder:3b",
+        "pricing": {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        },
+        "usd_origin": "local_estimate",
+        "accounting_available": true,
+        "pin_rate_config_path": [
+          "base_model_facts",
+          "ollama:qwen2.5-coder:3b"
+        ]
+      }
+    ],
+    "turn": {
+      "input_tokens": 9620,
+      "output_tokens": 104,
+      "reasoning_output_tokens": null,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": 0,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        }
+      ],
+      "priced_provider_calls": 1,
+      "no_rate_provider_calls": 1,
+      "provider_request_attempts": 2,
+      "provider_requests": [
+        {
+          "process_scope_id": "733a1c1b4369ebee8dfec8e5999a2e6a",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "ollama",
+          "provider_profile": "ollama",
+          "requested_model": "qwen2.5-coder:3b",
+          "wire_protocol": "ollama_chat",
+          "requested_service_tier": "standard",
+          "served_model": "qwen2.5-coder:3b",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "locally_estimated",
+          "input_tokens": 9620,
+          "cached_input_tokens": 0,
+          "output_tokens": 104,
+          "estimated_input_tokens": 9693,
+          "gate_input_tokens": 8197,
+          "raw_context_window_tokens": 32768,
+          "effective_input_window_tokens": 19129,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 23075,
+          "estimated_context_utilization_millionths": 1000000,
+          "actual_context_utilization_millionths": 296752,
+          "estimated_usd_micros": 0,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ]
+    },
+    "session": {
+      "input_tokens": 9620,
+      "output_tokens": 104,
+      "reasoning_output_tokens": null,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": 0,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        }
+      ],
+      "priced_provider_calls": 1,
+      "no_rate_provider_calls": 1,
+      "provider_request_attempts": 2,
+      "provider_requests": [
+        {
+          "process_scope_id": "733a1c1b4369ebee8dfec8e5999a2e6a",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "ollama",
+          "provider_profile": "ollama",
+          "requested_model": "qwen2.5-coder:3b",
+          "wire_protocol": "ollama_chat",
+          "requested_service_tier": "standard",
+          "served_model": "qwen2.5-coder:3b",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "locally_estimated",
+          "input_tokens": 9620,
+          "cached_input_tokens": 0,
+          "output_tokens": 104,
+          "estimated_input_tokens": 9693,
+          "gate_input_tokens": 8197,
+          "raw_context_window_tokens": 32768,
+          "effective_input_window_tokens": 19129,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 23075,
+          "estimated_context_utilization_millionths": 1000000,
+          "actual_context_utilization_millionths": 296752,
+          "estimated_usd_micros": 0,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ]
+    }
+  },
+  "tirionCost": null,
+  "originalModifiedByTirion": false,
+  "redactedCliOutput": {
+    "stdoutTail": "\"fixDescription\\\": \\\"The `calculateDiscount` function in `src/repair-fixture.ts` returns the discount amount instead of the final price after applying the discount. To fix this, we need to return the final discounted price.\\\",\\n  \\\"replacement\\\": \\\"export function calculateDiscount(\\\\r\\\\n  price: number,\\\\r\\\\n  discountPercent: number\\\\r\\\\n): number {\\\\r\\\\n  return price * (1 - discountPercent / 100);\\\\r\\\\n}\\\"\\n}\\n```\",\"stop_reason\":\"end_turn\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"fail-on-ask\",\"auto_approved\":0,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":\"ollama\",\"provider_profile\":\"ollama\",\"model\":\"qwen2.5-coder:3b\",\"pricing\":{\"origin\":\"unattributed\",\"estimate_only\":false,\"accounting_unavailable\":false},\"usd_origin\":\"local_estimate\",\"accounting_available\":true,\"pin_rate_config_path\":[\"base_model_facts\",\"ollama:qwen2.5-coder:3b\"]}],\"turn\":{\"input_tokens\":9620,\"output_tokens\":104,\"reasoning_output_tokens\":null,\"cached_input_tokens\":0,\"cache_write_input_tokens\":null,\"estimated_usd_micros\":0,\"usd_origin\":\"local_estimate\",\"pricing\":[{\"origin\":\"unattributed\",\"estimate_only\":false,\"accounting_unavailable\":false}],\"priced_provider_calls\":1,\"no_rate_provider_calls\":1,\"provider_request_attempts\":2,\"provider_requests\":[{\"process_scope_id\":\"733a1c1b4369ebee8dfec8e5999a2e6a\",\"sequence\":1,\"logical_request_sequence\":1,\"attempt\":1,\"lane\":\"task\",\"requested_provider\":\"ollama\",\"provider_profile\":\"ollama\",\"requested_model\":\"qwen2.5-coder:3b\",\"wire_protocol\":\"ollama_chat\",\"requested_service_tier\":\"standard\",\"served_model\":\"qwen2.5-coder:3b\",\"dispatch_evidence\":\"transport_dispatch\",\"response_accepted\":true,\"settlement\":\"settled\",\"usage_authority\":\"locally_estimated\",\"input_tokens\":9620,\"cached_input_tokens\":0,\"output_tokens\":104,\"estimated_input_tokens\":9693,\"gate_input_tokens\":8197,\"raw_context_window_tokens\":32768,\"effective_input_window_tokens\":19129,\"context_limit_source\":\"provider live\",\"context_limit_confidence\":\"exact\",\"requested_output_tokens\":23075,\"estimated_context_utilization_millionths\":1000000,\"actual_context_utilization_millionths\":296752,\"estimated_usd_micros\":0,\"usd_origin\":\"local_estimate\",\"pricing\":[{\"origin\":\"unattributed\",\"estimate_only\":false,\"accounting_unavailable\":false}],\"service_tier\":\"standard\",\"service_tier_source\":\"requested\"}]},\"session\":{\"input_tokens\":9620,\"output_tokens\":104,\"reasoning_output_tokens\":null,\"cached_input_tokens\":0,\"cache_write_input_tokens\":null,\"estimated_usd_micros\":0,\"usd_origin\":\"local_estimate\",\"pricing\":[{\"origin\":\"unattributed\",\"estimate_only\":false,\"accounting_unavailable\":false}],\"priced_provider_calls\":1,\"no_rate_provider_calls\":1,\"provider_request_attempts\":2,\"provider_requests\":[{\"process_scope_id\":\"733a1c1b4369ebee8dfec8e5999a2e6a\",\"sequence\":1,\"logical_request_sequence\":1,\"attempt\":1,\"lane\":\"task\",\"requested_provider\":\"ollama\",\"provider_profile\":\"ollama\",\"requested_model\":\"qwen2.5-coder:3b\",\"wire_protocol\":\"ollama_chat\",\"requested_service_tier\":\"standard\",\"served_model\":\"qwen2.5-coder:3b\",\"dispatch_evidence\":\"transport_dispatch\",\"response_accepted\":true,\"settlement\":\"settled\",\"usage_authority\":\"locally_estimated\",\"input_tokens\":9620,\"cached_input_tokens\":0,\"output_tokens\":104,\"estimated_input_tokens\":9693,\"gate_input_tokens\":8197,\"raw_context_window_tokens\":32768,\"effective_input_window_tokens\":19129,\"context_limit_source\":\"provider live\",\"context_limit_confidence\":\"exact\",\"requested_output_tokens\":23075,\"estimated_context_utilization_millionths\":1000000,\"actual_context_utilization_millionths\":296752,\"estimated_usd_micros\":0,\"usd_origin\":\"local_estimate\",\"pricing\":[{\"origin\":\"unattributed\",\"estimate_only\":false,\"accounting_unavailable\":false}],\"service_tier\":\"standard\",\"service_tier_source\":\"requested\"}]}},\"provider\":\"ollama\",\"configured_model\":\"qwen2.5-coder:3b\",\"effective_model\":\"qwen2.5-coder:3b\",\"model_steps\":1,\"sandbox_degraded\":false,\"approval_bypass\":false,\"effective_restrictions\":{\"no_subagents\":true,\"no_memory_auto_save\":true}}\n",
+    "stderrTail": "tirion: session sess_10ac33e63e0f4191\ntirion: completed in 14s, no tool calls, qwen2.5-coder:3b, 9,620 input and 104 output tokens, $0.00, session sess_10ac33e63e0f4191\n"
+  },
+  "baselineTest": {
+    "command": "node --import tsx --test \"tests/repair-fixture.test.ts\"",
+    "exitCode": 1,
+    "passed": false,
+    "durationMs": 611,
+    "outputPreview": "✖ calculateDiscount returns the final discounted price (2.867ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 455.6692\n\n✖ failing tests:\n\ntest at tests\\repair-fixture.test.ts:1:124\n✖ calculateDiscount returns the final discounted price (2.867ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  10 !== 90\n  \n      at TestContext.<anonymous> (C:\\Users\\Yashini\\AppData\\Local\\Temp\\nightguard-tirion-smoke-N2Cz6e\\tests\\repair-fixture.test.ts:10:10)\n      at Test.runInAsyncScope (node:async_hooks:213:14)\n      at Test.run (node:internal/test_runner/test:1106:25)\n      at Test.start (node:internal/test_runner/test:1003:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 10,\n    expected: 90,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+  },
+  "repairProposal": {
+    "proposed": true,
+    "fixDescription": "The `calculateDiscount` function in `src/repair-fixture.ts` returns the discount amount instead of the final price after applying the discount. To fix this, we need to return the final discounted price.",
+    "targetFile": "src/repair-fixture.ts",
+    "originalSha256": "32712025bafca53efc5e094fcdfcd4970a9ab75446ac9c73c0f8ccee64a89fa2",
+    "replacementSha256": "2a3d45330743fed3a58c1facee19ca39b08b9b8a23a3cc2bf6664893cb069929",
+    "changed": true,
+    "originalBytes": 420,
+    "replacementBytes": 142
+  },
+  "patchSummary": {
+    "targetFile": "src/repair-fixture.ts",
+    "originalSha256": "32712025bafca53efc5e094fcdfcd4970a9ab75446ac9c73c0f8ccee64a89fa2",
+    "replacementSha256": "2a3d45330743fed3a58c1facee19ca39b08b9b8a23a3cc2bf6664893cb069929",
+    "fixDescription": "The `calculateDiscount` function in `src/repair-fixture.ts` returns the discount amount instead of the final price after applying the discount. To fix this, we need to return the final discounted price.",
+    "replacementPreview": "export function calculateDiscount(\r\n  price: number,\r\n  discountPercent: number\r\n): number {\r\n  return price * (1 - discountPercent / 100);\r\n}"
+  },
+  "verification": {
+    "attempted": true,
+    "command": "node --import tsx --test \"tests/repair-fixture.test.ts\"",
+    "passed": true,
+    "exitCode": 0,
+    "durationMs": 640,
+    "stdout": "✔ calculateDiscount returns the final discounted price (1.9605ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 465.8097\n",
+    "stderr": "",
+    "rolledBack": false
+  },
+  "errors": [],
+  "limitations": [
+    "Executed in an isolated temporary copy outside the NightGuard repository; the real src/repair-fixture.ts was never modified.",
+    "Tirion ran in non-mutating --mode ask --prompt-permission-mode fail-on-ask --ephemeral mode (proposal only)."
+  ]
+}
