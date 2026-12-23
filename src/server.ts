@@ -852,14 +852,19 @@ export function createNightGuardServer(options: NightGuardServerOptions = {}): {
 
       if (pathname === "/api/reports" && req.method === "GET") {
         const files = listReportFiles(repoPath);
-        const selectedName = url.searchParams.get("name");
+        const requestedName = url.searchParams.get("name");
+        const selectedName =
+          requestedName && files.some((file) => file.name === requestedName)
+            ? requestedName
+            : null;
+
         let content: string | null = null;
+
         if (selectedName) {
-          const target = resolve(repoPath, basename(selectedName));
-          if (isInsideDir(repoPath, target) && existsSync(target) && /\.md$/i.test(target)) {
-            content = redactSecrets(readFileSync(target, "utf8"));
-          }
+          const target = join(repoPath, selectedName);
+          content = redactSecrets(readFileSync(target, "utf8"));
         }
+
         sendJson(res, 200, { files, selectedName, content });
         return;
       }

@@ -839,7 +839,7 @@ export const scaffoldTools = [
         });
       }
 
-      entries.sort();
+      entries.sort((a, b) => a.localeCompare(b));
 
       return json({
         tool: "terminal_list",

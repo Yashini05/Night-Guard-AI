@@ -134,11 +134,24 @@ function extractTextToolCall(
 ): OllamaToolCall | null {
   const trimmed = content.trim();
 
-  // Accept either a plain JSON object or JSON wrapped in a code fence.
-  const cleaned = trimmed
-    .replace(/^```(?:json)?\s*/i, "")
-    .replace(/\s*```$/, "")
-    .trim();
+    // Accept plain JSON or JSON wrapped in a Markdown code fence.
+  let cleaned = trimmed;
+
+  if (cleaned.startsWith("```")) {
+    const firstNewline = cleaned.indexOf("\n");
+
+    if (firstNewline !== -1) {
+      cleaned = cleaned.slice(firstNewline + 1);
+    }
+
+    const closingFence = cleaned.lastIndexOf("```");
+
+    if (closingFence !== -1) {
+      cleaned = cleaned.slice(0, closingFence);
+    }
+
+    cleaned = cleaned.trim();
+  }
 
   try {
     const parsed = JSON.parse(cleaned) as {
@@ -264,7 +277,7 @@ async function main(): Promise<void> {
       console.log("\n========================================");
       console.log("       NIGHTGUARD AGENT RESPONSE");
       console.log("========================================");
-      console.log(finalText);
+      console.log(finalText.replace(/[\r\n\u2028\u2029]/g, " "));
 
       if (!toolExecuted) {
         throw new Error(
