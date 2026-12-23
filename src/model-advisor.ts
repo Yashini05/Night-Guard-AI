@@ -52,15 +52,35 @@ function restoreEol(value: string, template: string): string {
     : value;
 }
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
+function stripJsonFence(value: string): string {
+  let trimmed = value.trim();
+  if (trimmed.startsWith("```")) {
+    trimmed = trimmed.slice(3);
+    if (trimmed.toLowerCase().startsWith("json")) {
+      trimmed = trimmed.slice(4);
+    }
+    trimmed = trimmed.trimStart();
+  }
+  if (trimmed.endsWith("```")) {
+    trimmed = trimmed.slice(0, -3).trimEnd();
+  }
+  return trimmed.trim();
+}
+
 function extractJson(content: string): unknown {
   const withoutThink = content
     .replace(/<think>[\s\S]*?<\/think>/gi, "")
     .trim();
 
-  const cleaned = withoutThink
-    .replace(/^```(?:json)?\s*/i, "")
-    .replace(/\s*```$/, "")
-    .trim();
+  const cleaned = stripJsonFence(withoutThink);
 
   try {
     return JSON.parse(cleaned);
@@ -152,8 +172,9 @@ export class LocalModelAdvisor {
   private readonly timeoutMs: number;
 
   constructor(options: ModelAdvisorOptions = {}) {
-    this.host = (options.host ?? process.env.OLLAMA_HOST ?? DEFAULT_HOST)
-      .replace(/\/+$/, "");
+    this.host = stripTrailingSlashes(
+      options.host ?? process.env.OLLAMA_HOST ?? DEFAULT_HOST,
+    );
 
     this.model =
       options.model ??

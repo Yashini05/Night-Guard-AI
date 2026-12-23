@@ -12,6 +12,19 @@ import type {
  * Only calls matching `allowedTools` are promoted, and `stream` is omitted so
  * OmegaRuntime routes through the wrapped `generate()` call.
  */
+function extractFencedBlock(text: string): string | null {
+  const openIdx = text.indexOf("```");
+  if (openIdx === -1) return null;
+  let bodyStart = openIdx + 3;
+  if (text.slice(bodyStart, bodyStart + 4).toLowerCase() === "json") {
+    bodyStart += 4;
+  }
+  const closeIdx = text.indexOf("```", bodyStart);
+  if (closeIdx === -1) return null;
+  const content = text.slice(bodyStart, closeIdx).trim();
+  return content || null;
+}
+
 export function withJsonToolCallRecovery(
   base: ModelProvider,
   allowedTools: Set<string>,
@@ -20,8 +33,8 @@ export function withJsonToolCallRecovery(
     text: string,
   ): { name: string; input: Record<string, unknown> } | null => {
     const cleaned = text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
-    const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
-    const candidates = [fenceMatch?.[1]?.trim(), cleaned].filter(
+    const fenceContent = extractFencedBlock(cleaned);
+    const candidates = [fenceContent, cleaned].filter(
       Boolean,
     ) as string[];
 

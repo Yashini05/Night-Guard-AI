@@ -100,6 +100,17 @@ test("dashboard API serves real SQLite metrics, proposal workflow, reports, and 
     const traversalRes = await (await fetch(`${baseUrl}/api/reports?name=../package.json`)).json() as { content: string | null };
     assert.equal(traversalRes.content, null);
 
+    const encodedTraversal = await (await fetch(`${baseUrl}/api/reports?name=..%2Fpackage.json`)).json() as { content: string | null; selectedName: string | null };
+    assert.equal(encodedTraversal.content, null);
+    assert.equal(encodedTraversal.selectedName, null);
+
+    const backslashTraversal = await (await fetch(`${baseUrl}/api/reports?name=..%5Cpackage.json`)).json() as { content: string | null };
+    assert.equal(backslashTraversal.content, null);
+
+    writeFileSync(join(dir, "other.md"), "# Secret other file\n", "utf8");
+    const nonReportMd = await (await fetch(`${baseUrl}/api/reports?name=other.md`)).json() as { content: string | null };
+    assert.equal(nonReportMd.content, null);
+
     // Real approve -> apply -> verify lifecycle over HTTP API.
     const approveRes = await fetch(`${baseUrl}/api/proposals/${proposalId}/approve`, { method: "POST" });
     assert.equal(approveRes.status, 200);

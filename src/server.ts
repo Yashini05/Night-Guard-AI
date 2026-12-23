@@ -5,14 +5,20 @@ import {
   type ServerResponse,
 } from "node:http";
 import {
+  closeSync,
+  constants as fsConstants,
   existsSync,
+  fstatSync,
+  lstatSync,
+  openSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   statSync,
   writeFileSync,
 } from "node:fs";
 import { freemem, totalmem } from "node:os";
-import { basename, extname, isAbsolute, join, relative, resolve } from "node:path";
+import { basename, dirname, extname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { scanRepository } from "./scanner.js";
@@ -162,12 +168,20 @@ function readJsonFileSafe(filePath: string): unknown {
   }
 }
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
 async function probeOllama(): Promise<{
   available: boolean;
   host: string;
   models: string[];
 }> {
-  const host = (process.env.OLLAMA_HOST ?? "http://127.0.0.1:11434").replace(/\/+$/, "");
+  const host = stripTrailingSlashes(process.env.OLLAMA_HOST ?? "http://127.0.0.1:11434");
   try {
     const response = await fetch(`${host}/api/tags`, {
       signal: AbortSignal.timeout(2_500),
@@ -279,23 +293,88 @@ function isTestSourceFile(file: string): boolean {
   );
 }
 
+const SAFE_REPORT_NAME_PATTERN = /^nightguard-[A-Za-z0-9._-]*\.md$/i;
+
 function listReportFiles(repoPath: string): Array<{
   name: string;
   sizeBytes: number;
   modifiedAt: string;
 }> {
-  const entries = readdirSync(repoPath, { withFileTypes: true });
-  return entries
-    .filter((entry) => entry.isFile() && /^nightguard-.*\.md$/i.test(entry.name))
-    .map((entry) => {
-      const st = statSync(join(repoPath, entry.name));
-      return {
+  let realRepo: string;
+  try {
+    realRepo = realpathSync(repoPath);
+  } catch {
+    return [];
+  }
+
+  const results: Array<{
+    name: string;
+    sizeBytes: number;
+    modifiedAt: string;
+  }> = [];
+
+  for (const entry of readdirSync(realRepo, { withFileTypes: true })) {
+    if (!entry.isFile() || entry.isSymbolicLink() || !SAFE_REPORT_NAME_PATTERN.test(entry.name)) {
+      continue;
+    }
+    const candidate = join(realRepo, entry.name);
+    try {
+      const lst = lstatSync(candidate);
+      if (!lst.isFile() || lst.isSymbolicLink()) continue;
+      const realCandidate = realpathSync(candidate);
+      if (!isInsideDir(realRepo, realCandidate) || dirname(realCandidate) !== realRepo) {
+        continue;
+      }
+      results.push({
         name: entry.name,
-        sizeBytes: st.size,
-        modifiedAt: st.mtime.toISOString(),
-      };
-    })
-    .sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt));
+        sizeBytes: lst.size,
+        modifiedAt: lst.mtime.toISOString(),
+      });
+    } catch {
+      // Skip unreadable or vanished entries safely.
+    }
+  }
+
+  return results.sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt));
+}
+
+function readReportSafely(
+  repoPath: string,
+  allowedName: string,
+): string | null {
+  if (!SAFE_REPORT_NAME_PATTERN.test(allowedName) || basename(allowedName) !== allowedName) {
+    return null;
+  }
+
+  let fd: number | null = null;
+  try {
+    const realRepo = realpathSync(repoPath);
+    const candidate = join(realRepo, allowedName);
+    const lst = lstatSync(candidate);
+    if (!lst.isFile() || lst.isSymbolicLink()) {
+      return null;
+    }
+
+    const realCandidate = realpathSync(candidate);
+    if (!isInsideDir(realRepo, realCandidate) || dirname(realCandidate) !== realRepo) {
+      return null;
+    }
+
+    const noFollow = typeof fsConstants.O_NOFOLLOW === "number" ? fsConstants.O_NOFOLLOW : 0;
+    fd = openSync(realCandidate, fsConstants.O_RDONLY | noFollow);
+    const fst = fstatSync(fd);
+    if (!fst.isFile() || fst.dev !== lst.dev || fst.ino !== lst.ino) {
+      return null;
+    }
+
+    return redactSecrets(readFileSync(fd, "utf8"));
+  } catch {
+    return null;
+  } finally {
+    if (fd !== null) {
+      closeSync(fd);
+    }
+  }
 }
 
 export function createNightGuardServer(options: NightGuardServerOptions = {}): {
@@ -853,17 +932,11 @@ export function createNightGuardServer(options: NightGuardServerOptions = {}): {
       if (pathname === "/api/reports" && req.method === "GET") {
         const files = listReportFiles(repoPath);
         const requestedName = url.searchParams.get("name");
-        const selectedName =
-          requestedName && files.some((file) => file.name === requestedName)
-            ? requestedName
-            : null;
-
-        let content: string | null = null;
-
-        if (selectedName) {
-          const target = join(repoPath, selectedName);
-          content = redactSecrets(readFileSync(target, "utf8"));
-        }
+        const matchedEntry = requestedName
+          ? files.find((file) => file.name === requestedName) ?? null
+          : null;
+        const selectedName = matchedEntry?.name ?? null;
+        const content = selectedName ? readReportSafely(repoPath, selectedName) : null;
 
         sendJson(res, 200, { files, selectedName, content });
         return;

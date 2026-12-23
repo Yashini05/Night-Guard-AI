@@ -95,15 +95,49 @@ function normalizeStack(stack: string): string {
   return deduped.slice(0, 8).join(" | ");
 }
 
+function replaceVersionStrings(input: string): string {
+  const isDigit = (code: number) => code >= 48 && code <= 57;
+  let result = "";
+  let i = 0;
+
+  while (i < input.length) {
+    if (!isDigit(input.charCodeAt(i))) {
+      result += input[i];
+      i += 1;
+      continue;
+    }
+
+    let j = i;
+    while (j < input.length && isDigit(input.charCodeAt(j))) j += 1;
+    if (j < input.length && input.charCodeAt(j) === 46 && j + 1 < input.length && isDigit(input.charCodeAt(j + 1))) {
+      let k = j + 1;
+      while (k < input.length && isDigit(input.charCodeAt(k))) k += 1;
+      if (k < input.length && input.charCodeAt(k) === 46 && k + 1 < input.length && isDigit(input.charCodeAt(k + 1))) {
+        let m = k + 1;
+        while (m < input.length && isDigit(input.charCodeAt(m))) m += 1;
+        result += "<version>";
+        i = m;
+        continue;
+      }
+    }
+
+    result += input.slice(i, j);
+    i = j;
+  }
+
+  return result;
+}
+
 function normalizeMessage(message: string): string {
   if (!message) return "";
 
-  return message
+  const normalized = message
     .replace(/(?:[A-Za-z]:\\|\/)[^\s)]+/g, "<path>")
     .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/g, "<timestamp>")
     .replace(/duration_ms\s+\d+(?:\.\d+)?/gi, "duration_ms <duration>")
-    .replace(/\b\d+(?:\.\d+)?\s*ms\b/gi, "<duration>")
-    .replace(/\d+\.\d+\.\d+/g, "<version>")
+    .replace(/\b\d+(?:\.\d+)?\s*ms\b/gi, "<duration>");
+
+  return replaceVersionStrings(normalized)
     .replace(/0x[0-9a-fA-F]+/g, "<address>")
     .replace(/\b\d+\b/g, "<number>")
     .replace(/\s+/g, " ")

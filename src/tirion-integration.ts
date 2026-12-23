@@ -146,9 +146,24 @@ function buildTargetedVerificationCommand(
   return `${command}${separator}${fileArguments.join(" ")}`;
 }
 
+function stripJsonFence(value: string): string {
+  let trimmed = value.trim();
+  if (trimmed.startsWith("```")) {
+    trimmed = trimmed.slice(3);
+    if (trimmed.toLowerCase().startsWith("json")) {
+      trimmed = trimmed.slice(4);
+    }
+    trimmed = trimmed.trimStart();
+  }
+  if (trimmed.endsWith("```")) {
+    trimmed = trimmed.slice(0, -3).trimEnd();
+  }
+  return trimmed.trim();
+}
+
 function extractModelJson(text: string): ModelProposal {
   const withoutThink = text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
-  const fenced = withoutThink.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+  const fenced = stripJsonFence(withoutThink);
   try {
     return JSON.parse(fenced) as ModelProposal;
   } catch {
@@ -750,7 +765,7 @@ export function analyzeFailureRootCause(
  */
 export async function executeRepair(
   suggestion: TirionRepairSuggestion,
-  options: {
+  rawOptions?: {
     cwd: string;
     repeats?: number;
     timeoutMs?: number;
@@ -759,8 +774,9 @@ export async function executeRepair(
     store?: EvidenceStore;
     proposalId?: number;
     runId?: number;
-  } = { cwd: process.cwd() },
+  },
 ): Promise<RepairOutcome> {
+  const options = rawOptions ?? { cwd: process.cwd() };
   const base = resolve(options.cwd);
   const repeats = options.repeats ?? 3;
   const timeoutMs = options.timeoutMs ?? 120_000;

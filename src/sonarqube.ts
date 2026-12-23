@@ -114,10 +114,26 @@ interface SonarAnalysesResponse {
 const DEFAULT_HOST_URL = "http://127.0.0.1:9000";
 const DEFAULT_CLOUD_URL = "https://sonarcloud.io";
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
+function stripEdgeDashes(value: string): string {
+  let start = 0;
+  let end = value.length;
+  while (start < end && value.charCodeAt(start) === 45) start += 1;
+  while (end > start && value.charCodeAt(end - 1) === 45) end -= 1;
+  return value.slice(start, end);
+}
+
 function normalizeHostUrl(value?: string): string {
-  return (value ?? process.env.SONAR_HOST_URL ?? DEFAULT_HOST_URL)
-    .trim()
-    .replace(/\/+$/, "");
+  return stripTrailingSlashes(
+    (value ?? process.env.SONAR_HOST_URL ?? DEFAULT_HOST_URL).trim(),
+  );
 }
 
 export function detectSonarMode(hostUrl: string): SonarMode {
@@ -191,7 +207,7 @@ function validateHostUrl(raw: string): string {
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
     throw new Error(`Unsupported SonarQube URL protocol: ${parsed.protocol}`);
   }
-  return parsed.toString().replace(/\/+$/, "");
+  return stripTrailingSlashes(parsed.toString());
 }
 
 function validateScannerBin(bin: string): string {
@@ -211,7 +227,7 @@ function quoteWinCmdArg(value: string): string {
 
 function defaultProjectKey(repoPath: string): string {
   const raw = basename(resolve(repoPath)) || "nightguard-project";
-  return raw.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "nightguard-project";
+  return stripEdgeDashes(raw.toLowerCase().replace(/[^a-z0-9._-]+/g, "-")) || "nightguard-project";
 }
 
 function buildAuthHeaders(token?: string): Record<string, string> {

@@ -726,8 +726,9 @@ export default function App() {
             <form onSubmit={handleScan}>
               <div className="form-grid">
                 <div className="field">
-                  <label>Repository Path</label>
+                  <label htmlFor="scan-repo-path">Repository Path</label>
                   <input
+                    id="scan-repo-path"
                     type="text"
                     value={scanRepo}
                     onChange={(e) => setScanRepo(e.target.value)}
@@ -735,8 +736,9 @@ export default function App() {
                   />
                 </div>
                 <div className="field">
-                  <label>Repeats Per Test File (1–20)</label>
+                  <label htmlFor="scan-repeats">Repeats Per Test File (1–20)</label>
                   <input
+                    id="scan-repeats"
                     type="number"
                     min={1}
                     max={20}
@@ -1070,16 +1072,16 @@ export default function App() {
               <div className="card-title">Launch / Control Detached Overnight Run</div>
               <div className="form-grid">
                 <div className="field">
-                  <label>Interval (Minutes)</label>
-                  <input type="number" min={1} max={120} value={ovIntervalMin} onChange={(e) => setOvIntervalMin(Number(e.target.value))} />
+                  <label htmlFor="overnight-interval-min">Interval (Minutes)</label>
+                  <input id="overnight-interval-min" type="number" min={1} max={120} value={ovIntervalMin} onChange={(e) => setOvIntervalMin(Number(e.target.value))} />
                 </div>
                 <div className="field">
-                  <label>Target Duration (Hours)</label>
-                  <input type="number" min={0.1} max={24} step={0.5} value={ovDurationHrs} onChange={(e) => setOvDurationHrs(Number(e.target.value))} />
+                  <label htmlFor="overnight-duration-hrs">Target Duration (Hours)</label>
+                  <input id="overnight-duration-hrs" type="number" min={0.1} max={24} step={0.5} value={ovDurationHrs} onChange={(e) => setOvDurationHrs(Number(e.target.value))} />
                 </div>
                 <div className="field">
-                  <label>Test Repeats Per Cycle</label>
-                  <input type="number" min={1} max={10} value={ovRepeats} onChange={(e) => setOvRepeats(Number(e.target.value))} />
+                  <label htmlFor="overnight-repeats">Test Repeats Per Cycle</label>
+                  <input id="overnight-repeats" type="number" min={1} max={10} value={ovRepeats} onChange={(e) => setOvRepeats(Number(e.target.value))} />
                 </div>
               </div>
               <div className="checkbox-row">

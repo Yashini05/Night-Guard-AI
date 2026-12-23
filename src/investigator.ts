@@ -180,28 +180,99 @@ function resolveRepositoryFile(
 /* Extract file references from actual failure output                 */
 /* ------------------------------------------------------------------ */
 
+const STACK_EXTENSIONS = [
+  ".tsx",
+  ".jsx",
+  ".mjs",
+  ".cjs",
+  ".java",
+  ".php",
+  ".ts",
+  ".js",
+  ".py",
+  ".go",
+  ".rs",
+  ".cs",
+  ".rb",
+];
+
+function isAsciiLetter(code: number): boolean {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function isDigit(code: number): boolean {
+  return code >= 48 && code <= 57;
+}
+
+function parseLineNumberAfter(segment: string, offset: number): number | undefined {
+  if (offset >= segment.length || segment.charCodeAt(offset) !== 58) return undefined;
+  let end = offset + 1;
+  while (end < segment.length && isDigit(segment.charCodeAt(end))) end += 1;
+  if (end === offset + 1) return undefined;
+  return Number(segment.slice(offset + 1, end));
+}
+
 function extractStackLocations(
   raw: string,
   repoPath: string,
 ): FileCandidate[] {
   const candidates: FileCandidate[] = [];
+  const lines = raw.split(/\r?\n/);
 
-  const patterns = [
-    /((?:[A-Za-z]:\\|\/)[^\r\n"'<>]+?\.(?:ts|tsx|js|jsx|mjs|cjs|py|java|go|rs|cs|php|rb)):(\d+)(?::\d+)?/gi,
-    /((?:[A-Za-z]:\\|\/)[^\r\n"'<>]+?\.(?:ts|tsx|js|jsx|mjs|cjs|py|java|go|rs|cs|php|rb))/gi,
-  ];
+  for (const line of lines) {
+    let idx = 0;
+    while (idx < line.length) {
+      const ch = line.charCodeAt(idx);
+      const isWinStart =
+        isAsciiLetter(ch) &&
+        idx + 2 < line.length &&
+        line.charCodeAt(idx + 1) === 58 &&
+        line.charCodeAt(idx + 2) === 92;
+      const isPosixStart = ch === 47;
 
-  for (const pattern of patterns) {
-    for (const match of raw.matchAll(pattern)) {
-      const file = resolveRepositoryFile(repoPath, match[1]);
+      if (!isWinStart && !isPosixStart) {
+        idx += 1;
+        continue;
+      }
 
-      if (!file) continue;
+      // Stop at quote / angle-bracket delimiters (matching original [^\r\n"'<>]).
+      let end = idx;
+      while (end < line.length) {
+        const c = line.charCodeAt(end);
+        if (c === 34 || c === 39 || c === 60 || c === 62) break;
+        end += 1;
+      }
 
-      candidates.push({
-        path: file,
-        line: match[2] ? Number(match[2]) : undefined,
-        relevance: ["Referenced by failure output or stack trace"],
-      });
+      const segment = line.slice(idx, end);
+      const lower = segment.toLowerCase();
+      let searchFrom = 0;
+      let matched = false;
+
+      while (searchFrom < lower.length) {
+        const dotIdx = lower.indexOf(".", searchFrom);
+        if (dotIdx === -1) break;
+
+        for (const ext of STACK_EXTENSIONS) {
+          if (!lower.startsWith(ext, dotIdx)) continue;
+          const afterExt = dotIdx + ext.length;
+          const rawPath = segment.slice(0, afterExt);
+          const file = resolveRepositoryFile(repoPath, rawPath);
+          if (file) {
+            const lineNum = parseLineNumberAfter(segment, afterExt);
+            candidates.push({
+              path: file,
+              line: lineNum,
+              relevance: ["Referenced by failure output or stack trace"],
+            });
+            matched = true;
+            break;
+          }
+        }
+        if (matched) break;
+        searchFrom = dotIdx + 1;
+      }
+
+      idx = matched ? end : idx + 1;
     }
   }
 
