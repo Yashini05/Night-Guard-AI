@@ -49,6 +49,7 @@ import {
 } from "./tirion-integration.js";
 import { LocalModelAdvisor } from "./model-advisor.js";
 import { redactErrorMessage, redactSecrets, redactValue } from "./redact.js";
+import { stripTrailingSlashes } from "./text-utils.js";
 
 /**
  * NightGuard AI Backend API Server.
@@ -166,14 +167,6 @@ function readJsonFileSafe(filePath: string): unknown {
   } catch {
     return null;
   }
-}
-
-function stripTrailingSlashes(value: string): string {
-  let end = value.length;
-  while (end > 0 && value.charCodeAt(end - 1) === 47) {
-    end -= 1;
-  }
-  return value.slice(0, end);
 }
 
 async function probeOllama(): Promise<{

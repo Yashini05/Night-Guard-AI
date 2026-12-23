@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { basename, resolve } from "node:path";
 import type { EvidenceStore } from "./store.js";
 import { redactErrorMessage, redactSecrets, stripSecretEnv } from "./redact.js";
+import { stripTrailingSlashes } from "./text-utils.js";
 
 /**
  * SonarQube integration for NightGuard AI.
@@ -113,14 +114,6 @@ interface SonarAnalysesResponse {
 
 const DEFAULT_HOST_URL = "http://127.0.0.1:9000";
 const DEFAULT_CLOUD_URL = "https://sonarcloud.io";
-
-function stripTrailingSlashes(value: string): string {
-  let end = value.length;
-  while (end > 0 && value.charCodeAt(end - 1) === 47) {
-    end -= 1;
-  }
-  return value.slice(0, end);
-}
 
 function stripEdgeDashes(value: string): string {
   let start = 0;

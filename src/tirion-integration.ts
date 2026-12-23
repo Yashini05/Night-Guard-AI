@@ -10,6 +10,7 @@ import { spawn } from "node:child_process";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { randomUUID, createHash } from "node:crypto";
 import { redactErrorMessage, redactSecrets, stripSecretEnv } from "./redact.js";
+import { stripJsonFence } from "./text-utils.js";
 
 import type { FailureFingerprint } from "./fingerprint.js";
 import type { RepeatedRunResult } from "./executor.js";
@@ -144,21 +145,6 @@ function buildTargetedVerificationCommand(
     : " ";
 
   return `${command}${separator}${fileArguments.join(" ")}`;
-}
-
-function stripJsonFence(value: string): string {
-  let trimmed = value.trim();
-  if (trimmed.startsWith("```")) {
-    trimmed = trimmed.slice(3);
-    if (trimmed.toLowerCase().startsWith("json")) {
-      trimmed = trimmed.slice(4);
-    }
-    trimmed = trimmed.trimStart();
-  }
-  if (trimmed.endsWith("```")) {
-    trimmed = trimmed.slice(0, -3).trimEnd();
-  }
-  return trimmed.trim();
 }
 
 function extractModelJson(text: string): ModelProposal {

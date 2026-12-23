@@ -8,6 +8,7 @@ import { extractEvidence } from "../../src/fingerprint.js";
 import { withJsonToolCallRecovery } from "../../src/omega-provider.js";
 import { executeRepair } from "../../src/tirion-integration.js";
 import { buildSonarPropertiesContent } from "../../src/sonarqube.js";
+import { stripJsonFence, stripTrailingSlashes } from "../../src/text-utils.js";
 
 test("fingerprint normalization handles long digit/dot strings in linear time", () => {
   const repeated = `Error version ${"1.".repeat(500)}9 failed`;
@@ -110,4 +111,12 @@ test("buildSonarPropertiesContent trims trailing slashes and edge dashes cleanly
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("shared text utils strip trailing slashes and markdown JSON fences safely", () => {
+  assert.equal(stripTrailingSlashes("https://sonarcloud.io///"), "https://sonarcloud.io");
+  assert.equal(stripTrailingSlashes("http://127.0.0.1:11434"), "http://127.0.0.1:11434");
+  assert.equal(stripJsonFence("```json\n{\"ok\":true}\n```"), '{"ok":true}');
+  assert.equal(stripJsonFence("```JSON\n  {\"ok\":1}  \n```"), '{"ok":1}');
+  assert.equal(stripJsonFence("{\"plain\":true}"), '{"plain":true}');
 });
