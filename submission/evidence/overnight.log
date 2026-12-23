@@ -1,0 +1,692 @@
+
+========================================
+             NIGHTGUARD AI
+   Autonomous Reliability Engineering
+========================================
+[NightGuard] Starting unattended overnight loop (interval=900000ms, duration=21600000ms, autoApply=false)
+[NightGuard Overnight] Starting cycle #1
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] No application source target identified.
+[NightGuard] Test-only failures are not eligible for automated repair.
+[NightGuard Overnight] Cycle #1 completed (attempts=1, failures=2, proposals=0).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #2
+
+========================================
+             NIGHTGUARD AI
+   Autonomous Reliability Engineering
+========================================
+[NightGuard] Starting unattended overnight loop (interval=900000ms, duration=21600000ms, autoApply=false)
+[NightGuard Overnight] Starting cycle #2
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 7
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 7
+[NightGuard] Approve: npx tsx src/cli.ts --approve 7
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 7 --run-id 19
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #2 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #3
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 8
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 8
+[NightGuard] Approve: npx tsx src/cli.ts --approve 8
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 8 --run-id 20
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #3 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #4
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 9
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 9
+[NightGuard] Approve: npx tsx src/cli.ts --approve 9
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 9 --run-id 21
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #4 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #5
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 10
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 10
+[NightGuard] Approve: npx tsx src/cli.ts --approve 10
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 10 --run-id 22
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #5 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #6
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 11
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 11
+[NightGuard] Approve: npx tsx src/cli.ts --approve 11
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 11 --run-id 23
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #6 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #7
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 12
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 12
+[NightGuard] Approve: npx tsx src/cli.ts --approve 12
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 12 --run-id 24
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #7 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #8
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 13
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 13
+[NightGuard] Approve: npx tsx src/cli.ts --approve 13
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 13 --run-id 25
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #8 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #9
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 14
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 14
+[NightGuard] Approve: npx tsx src/cli.ts --approve 14
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 14 --run-id 26
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #9 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #10
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 15
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 15
+[NightGuard] Approve: npx tsx src/cli.ts --approve 15
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 15 --run-id 27
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #10 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #11
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 16
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 16
+[NightGuard] Approve: npx tsx src/cli.ts --approve 16
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 16 --run-id 28
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #11 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #12
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 17
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 17
+[NightGuard] Approve: npx tsx src/cli.ts --approve 17
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 17 --run-id 29
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #12 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #13
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 18
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 18
+[NightGuard] Approve: npx tsx src/cli.ts --approve 18
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 18 --run-id 30
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #13 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #14
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 19
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 19
+[NightGuard] Approve: npx tsx src/cli.ts --approve 19
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 19 --run-id 31
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #14 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #15
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 20
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 20
+[NightGuard] Approve: npx tsx src/cli.ts --approve 20
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 20 --run-id 32
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #15 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #16
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 21
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 21
+[NightGuard] Approve: npx tsx src/cli.ts --approve 21
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 21 --run-id 33
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #16 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #17
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 22
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 22
+[NightGuard] Approve: npx tsx src/cli.ts --approve 22
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 22 --run-id 34
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #17 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #18
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 23
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 23
+[NightGuard] Approve: npx tsx src/cli.ts --approve 23
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 23 --run-id 35
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #18 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #19
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 24
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 24
+[NightGuard] Approve: npx tsx src/cli.ts --approve 24
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 24 --run-id 36
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #19 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #20
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 25
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 25
+[NightGuard] Approve: npx tsx src/cli.ts --approve 25
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 25 --run-id 37
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #20 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #21
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 26
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 26
+[NightGuard] Approve: npx tsx src/cli.ts --approve 26
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 26 --run-id 38
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #21 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #22
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 27
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 27
+[NightGuard] Approve: npx tsx src/cli.ts --approve 27
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 27 --run-id 39
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #22 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #23
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 28
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 28
+[NightGuard] Approve: npx tsx src/cli.ts --approve 28
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 28 --run-id 40
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #23 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 900000ms until next cycle.
+[NightGuard Overnight] Starting cycle #24
+
+[NightGuard] AI repair proposal generation (local Ollama)
+[NightGuard] Local model: qwen2.5-coder:3b
+
+[NightGuard] Proposal result (src/repair-fixture.ts): proposal_created
+[NightGuard] Verification command: node --import tsx --test "tests/repair-fixture.test.ts"
+A repair proposal was generated and saved. The repository has not been modified.
+[NightGuard] Proposal ID: 29
+[NightGuard] Inspect: npx tsx src/cli.ts --inspect 29
+[NightGuard] Approve: npx tsx src/cli.ts --approve 29
+[NightGuard] Apply:   npx tsx src/cli.ts --apply 29 --run-id 41
+
+[NightGuard] Repair proposals created: 1
+[NightGuard Overnight] Cycle #24 completed (attempts=1, failures=2, proposals=1).
+[NightGuard Overnight] Waiting 597120ms until next cycle.
+{
+  "version": 1,
+  "repoPath": "D:\\NightGuard AI",
+  "status": "completed",
+  "startedAt": "2026-12-22T18:47:07.300Z",
+  "updatedAt": "2026-12-23T00:47:07.301Z",
+  "finishedAt": "2026-12-23T00:47:07.301Z",
+  "elapsedMs": 21600001,
+  "totalCyclesCompleted": 24,
+  "totalCyclesFailed": 0,
+  "totalCyclesSkipped": 0,
+  "totalProposalsQueued": 23,
+  "autoApplyRepairs": false,
+  "cycles": [
+    {
+      "cycleNumber": 1,
+      "status": "completed",
+      "startedAt": "2026-12-22T17:36:45.809Z",
+      "finishedAt": "2026-12-22T17:37:22.199Z",
+      "durationMs": 36390,
+      "attempts": 1,
+      "runId": 18,
+      "sessionId": 3,
+      "failures": 2,
+      "proposalsQueued": 0
+    },
+    {
+      "cycleNumber": 2,
+      "status": "completed",
+      "startedAt": "2026-12-22T18:47:07.302Z",
+      "finishedAt": "2026-12-22T18:47:54.643Z",
+      "durationMs": 47341,
+      "attempts": 1,
+      "runId": 19,
+      "sessionId": 5,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 3,
+      "status": "completed",
+      "startedAt": "2026-12-22T19:02:54.649Z",
+      "finishedAt": "2026-12-22T19:03:46.904Z",
+      "durationMs": 52255,
+      "attempts": 1,
+      "runId": 20,
+      "sessionId": 6,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 4,
+      "status": "completed",
+      "startedAt": "2026-12-22T19:18:46.909Z",
+      "finishedAt": "2026-12-22T19:19:40.439Z",
+      "durationMs": 53530,
+      "attempts": 1,
+      "runId": 21,
+      "sessionId": 7,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 5,
+      "status": "completed",
+      "startedAt": "2026-12-22T19:34:40.442Z",
+      "finishedAt": "2026-12-22T19:35:33.269Z",
+      "durationMs": 52827,
+      "attempts": 1,
+      "runId": 22,
+      "sessionId": 8,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 6,
+      "status": "completed",
+      "startedAt": "2026-12-22T19:50:33.280Z",
+      "finishedAt": "2026-12-22T19:51:23.994Z",
+      "durationMs": 50714,
+      "attempts": 1,
+      "runId": 23,
+      "sessionId": 9,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 7,
+      "status": "completed",
+      "startedAt": "2026-12-22T20:06:23.996Z",
+      "finishedAt": "2026-12-22T20:07:14.598Z",
+      "durationMs": 50602,
+      "attempts": 1,
+      "runId": 24,
+      "sessionId": 10,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 8,
+      "status": "completed",
+      "startedAt": "2026-12-22T20:22:14.616Z",
+      "finishedAt": "2026-12-22T20:23:12.413Z",
+      "durationMs": 57797,
+      "attempts": 1,
+      "runId": 25,
+      "sessionId": 11,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 9,
+      "status": "completed",
+      "startedAt": "2026-12-22T20:38:12.417Z",
+      "finishedAt": "2026-12-22T20:39:05.328Z",
+      "durationMs": 52911,
+      "attempts": 1,
+      "runId": 26,
+      "sessionId": 12,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 10,
+      "status": "completed",
+      "startedAt": "2026-12-22T20:54:05.333Z",
+      "finishedAt": "2026-12-22T20:54:59.077Z",
+      "durationMs": 53744,
+      "attempts": 1,
+      "runId": 27,
+      "sessionId": 13,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 11,
+      "status": "completed",
+      "startedAt": "2026-12-22T21:09:59.089Z",
+      "finishedAt": "2026-12-22T21:10:50.160Z",
+      "durationMs": 51071,
+      "attempts": 1,
+      "runId": 28,
+      "sessionId": 14,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 12,
+      "status": "completed",
+      "startedAt": "2026-12-22T21:25:50.164Z",
+      "finishedAt": "2026-12-22T21:26:41.468Z",
+      "durationMs": 51304,
+      "attempts": 1,
+      "runId": 29,
+      "sessionId": 15,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 13,
+      "status": "completed",
+      "startedAt": "2026-12-22T21:41:41.473Z",
+      "finishedAt": "2026-12-22T21:42:38.496Z",
+      "durationMs": 57023,
+      "attempts": 1,
+      "runId": 30,
+      "sessionId": 16,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 14,
+      "status": "completed",
+      "startedAt": "2026-12-22T21:57:38.500Z",
+      "finishedAt": "2026-12-22T21:58:30.703Z",
+      "durationMs": 52203,
+      "attempts": 1,
+      "runId": 31,
+      "sessionId": 17,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 15,
+      "status": "completed",
+      "startedAt": "2026-12-22T22:13:30.721Z",
+      "finishedAt": "2026-12-22T22:14:22.611Z",
+      "durationMs": 51890,
+      "attempts": 1,
+      "runId": 32,
+      "sessionId": 18,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 16,
+      "status": "completed",
+      "startedAt": "2026-12-22T22:29:22.621Z",
+      "finishedAt": "2026-12-22T22:30:13.621Z",
+      "durationMs": 51000,
+      "attempts": 1,
+      "runId": 33,
+      "sessionId": 19,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 17,
+      "status": "completed",
+      "startedAt": "2026-12-22T22:45:13.631Z",
+      "finishedAt": "2026-12-22T22:46:05.177Z",
+      "durationMs": 51546,
+      "attempts": 1,
+      "runId": 34,
+      "sessionId": 20,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 18,
+      "status": "completed",
+      "startedAt": "2026-12-22T23:01:05.191Z",
+      "finishedAt": "2026-12-22T23:01:58.423Z",
+      "durationMs": 53232,
+      "attempts": 1,
+      "runId": 35,
+      "sessionId": 21,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 19,
+      "status": "completed",
+      "startedAt": "2026-12-22T23:16:58.434Z",
+      "finishedAt": "2026-12-22T23:17:49.817Z",
+      "durationMs": 51383,
+      "attempts": 1,
+      "runId": 36,
+      "sessionId": 22,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 20,
+      "status": "completed",
+      "startedAt": "2026-12-22T23:32:49.827Z",
+      "finishedAt": "2026-12-22T23:33:43.707Z",
+      "durationMs": 53880,
+      "attempts": 1,
+      "runId": 37,
+      "sessionId": 23,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 21,
+      "status": "completed",
+      "startedAt": "2026-12-22T23:48:43.709Z",
+      "finishedAt": "2026-12-22T23:49:39.489Z",
+      "durationMs": 55780,
+      "attempts": 1,
+      "runId": 38,
+      "sessionId": 24,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 22,
+      "status": "completed",
+      "startedAt": "2026-12-23T00:04:39.498Z",
+      "finishedAt": "2026-12-23T00:05:29.646Z",
+      "durationMs": 50148,
+      "attempts": 1,
+      "runId": 39,
+      "sessionId": 25,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 23,
+      "status": "completed",
+      "startedAt": "2026-12-23T00:20:29.649Z",
+      "finishedAt": "2026-12-23T00:21:18.765Z",
+      "durationMs": 49116,
+      "attempts": 1,
+      "runId": 40,
+      "sessionId": 26,
+      "failures": 2,
+      "proposalsQueued": 1
+    },
+    {
+      "cycleNumber": 24,
+      "status": "completed",
+      "startedAt": "2026-12-23T00:36:18.769Z",
+      "finishedAt": "2026-12-23T00:37:10.179Z",
+      "durationMs": 51410,
+      "attempts": 1,
+      "runId": 41,
+      "sessionId": 27,
+      "failures": 2,
+      "proposalsQueued": 1
+    }
+  ]
+}

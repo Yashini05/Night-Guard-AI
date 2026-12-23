@@ -1,0 +1,687 @@
+{
+  "version": 1,
+  "releases": [
+    {
+      "id": "rel_b8268ab5597e5c4f",
+      "agentId": "nightguard-ai",
+      "agentName": "NightGuard AI",
+      "environment": "development",
+      "status": "ready",
+      "fingerprint": "25d85dd3f8320035408eaeb018de81942a97b2dbc0e8c95792d732318147d7c7",
+      "createdAt": "2026-12-22T17:30:12.380Z",
+      "label": "nightguard-dev-ollama-qwen2.5-coder-3b",
+      "policy": {
+        "id": "development",
+        "name": "Development Release Policy",
+        "description": "Capture a reviewable release record while allowing missing production evidence.",
+        "requireContract": true,
+        "requireContractPolicy": false,
+        "requirePromptVersion": false,
+        "requireSdkConformance": false,
+        "requirePortableConformanceEvidence": false,
+        "requirePortableConformanceReady": false,
+        "requireFrameworkCheck": false,
+        "requireDeploymentTarget": false,
+        "requireDeploymentReady": false,
+        "requireEvalPass": false,
+        "requireWorkflowEvalPass": false,
+        "requireBenchmarkEvidence": false,
+        "requireBenchmarkGatePass": false,
+        "requireRealtimeProviderEvidence": false,
+        "requireRealtimeProviderReady": false,
+        "requireRoboticsProviderEvidence": false,
+        "requireRoboticsProviderReady": false,
+        "requireWorkflowRuntimeProviderEvidence": false,
+        "requireWorkflowRuntimeProviderReady": false,
+        "requireAgentOrchestrationReceiptEvidence": false,
+        "requireAgentOrchestrationReceiptReady": false,
+        "requireDelegatedWorkEvidence": false,
+        "requireDelegatedWorkReady": false,
+        "requireSubagentReplayComparisonEvidence": false,
+        "requireSubagentReplayComparisonNoRegression": false,
+        "requireSharedMemoryLeaseLearningEvidence": false,
+        "requireSharedMemoryLeaseLearningApplied": false,
+        "requireModelProviderSmokeEvidence": false,
+        "requireModelProviderSmokeReady": false,
+        "requireModelProviderSmokeChallenge": false,
+        "modelProviderSmokeMaxAgeMs": 0,
+        "requireSimulationPass": false,
+        "requireOptimizationEvidence": false,
+        "requireOptimizationAccepted": false,
+        "requireWorkflowOptimizationEvidence": false,
+        "requireWorkflowOptimizationAccepted": false,
+        "requireModelRoutePolicyEvidence": false,
+        "requireAppProofPromotionDelta": false,
+        "requireAppProofPromotionNoRegression": false,
+        "requireWorkflowRoomProofRepairExecutionEvidence": false,
+        "requireShipCockpitRouteDispatchEvidence": false,
+        "requireLaunchEvidenceCommandCenterEvidence": false,
+        "requireLaunchEvidenceCommandCenterReady": false,
+        "requireWorkflowCommunicationProfileEvidence": false,
+        "requireWorkflowCommunicationPolicyEvidence": false,
+        "requireSharedMemoryLeaseEvidence": false,
+        "requireSharedMemoryLeaseSafety": false,
+        "requireA2ATrustEvidence": false,
+        "requireA2ATrustReady": false,
+        "requireA2ATrustRecoveryClosure": false,
+        "requireA2ATrustRecoveryRehearsal": false,
+        "requireA2ATrustRecoveryFreshness": false,
+        "requireA2ATrustRecoveryNoDrift": false,
+        "a2aTrustRecoveryMaxAgeMs": 86400000,
+        "a2aTrustRecoveryRehearsalMaxAgeMs": 21600000,
+        "requireManualApproval": false,
+        "allowWarnings": true
+      },
+      "agent": {
+        "id": "nightguard-ai",
+        "name": "NightGuard AI",
+        "instructions": "Operate as NightGuard AI, an autonomous software reliability engineering agent. Inspect repositories, detect code quality issues and flaky tests, investigate root causes, propose and build safe repairs through Tirion alongside local Ollama, independently verify changes with targeted tests and SonarQube, and preserve recovery evidence. Use Omega runtime, Tirion CLI, and local Ollama. Never depend on paid model APIs. Plan before using tools. Inspect before editing. Use terminal_list and terminal_read for inspection, terminal_exec for approved checks, and terminal_write only for deliberate edits. Preserve unrelated user changes. Never expose secrets or claim unverified success. Request approval for risky or irreversible actions. Include findings and test evidence in final reports.",
+        "model": "ollama:qwen2.5-coder:3b",
+        "description": "Autonomous software reliability engineering agent powered by Omega and local Ollama.",
+        "modalities": [
+          "text"
+        ],
+        "tools": [
+          "terminal_exec",
+          "terminal_read",
+          "terminal_write",
+          "terminal_list"
+        ],
+        "skills": [
+          "repo-inspection",
+          "test-driven-debugging"
+        ],
+        "memory": {
+          "enabled": true,
+          "scopes": [
+            "agent",
+            "workspace",
+            "session"
+          ],
+          "kinds": [
+            "semantic",
+            "procedural",
+            "episodic"
+          ],
+          "topK": 12,
+          "contextBudget": 1800,
+          "writeUserMessages": true,
+          "writeAssistantMessages": true,
+          "tags": [
+            "engineering",
+            "nightguard-ai"
+          ]
+        },
+        "learning": {
+          "mode": "supervised",
+          "minConfidence": 0.84,
+          "promoteAfter": 4,
+          "scopes": [
+            "agent",
+            "workspace"
+          ],
+          "reviewRequiredFor": [
+            "safety",
+            "procedure",
+            "code-review"
+          ]
+        },
+        "guardrails": [
+          {
+            "id": "no-secrets",
+            "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+            "severity": "block",
+            "builtin": "secrets"
+          },
+          {
+            "id": "preserve-user-work",
+            "description": "Never revert unrelated user changes or delete unverified files.",
+            "severity": "warn"
+          },
+          {
+            "id": "test-before-finish",
+            "description": "Run relevant verification before declaring completion.",
+            "severity": "warn"
+          },
+          {
+            "id": "safe-repair",
+            "description": "Inspect changes before writing files. Never execute destructive commands or modify unrelated files.",
+            "severity": "warn"
+          }
+        ],
+        "sandbox": {
+          "mode": "docker",
+          "image": "node:22-bookworm",
+          "root": ".omega/workspace",
+          "network": "none",
+          "timeoutMs": 120000,
+          "inheritEnv": false,
+          "commandAllowlist": [
+            "node",
+            "python3",
+            "pnpm",
+            "npm",
+            "git",
+            "rg"
+          ]
+        }
+      },
+      "promptVersions": [],
+      "contractVersion": {
+        "id": "acv_4ecd84188f47",
+        "agentId": "nightguard-ai",
+        "contractId": "contract_c5d5de29521d",
+        "fingerprint": "c5d5de29521d8dd5d596fddb3fd71e6142c94713964e87d5e4f8ba2ecd73c129",
+        "capturedAt": "2026-12-22T17:30:12.380Z",
+        "label": "nightguard-dev-ollama-qwen2.5-coder-3b",
+        "contract": {
+          "id": "contract_c5d5de29521d",
+          "agentId": "nightguard-ai",
+          "agentName": "NightGuard AI",
+          "fingerprint": "c5d5de29521d8dd5d596fddb3fd71e6142c94713964e87d5e4f8ba2ecd73c129",
+          "status": "ready",
+          "generatedAt": "2026-12-22T17:29:32.040Z",
+          "model": {
+            "id": "ollama:qwen2.5-coder:3b",
+            "status": "resolved",
+            "supportedModalities": [
+              "text",
+              "image"
+            ]
+          },
+          "modalities": [
+            "text"
+          ],
+          "tools": [
+            {
+              "kind": "tool",
+              "id": "terminal_exec",
+              "status": "resolved",
+              "risk": "low",
+              "requiresApproval": false,
+              "evidenceRequired": true
+            },
+            {
+              "kind": "tool",
+              "id": "terminal_read",
+              "status": "resolved",
+              "risk": "low",
+              "requiresApproval": false,
+              "evidenceRequired": true
+            },
+            {
+              "kind": "tool",
+              "id": "terminal_write",
+              "status": "resolved",
+              "risk": "low",
+              "requiresApproval": false,
+              "evidenceRequired": true
+            },
+            {
+              "kind": "tool",
+              "id": "terminal_list",
+              "status": "resolved",
+              "risk": "low",
+              "requiresApproval": false,
+              "evidenceRequired": true
+            }
+          ],
+          "skills": [
+            {
+              "kind": "skill",
+              "id": "repo-inspection",
+              "status": "resolved"
+            },
+            {
+              "kind": "skill",
+              "id": "test-driven-debugging",
+              "status": "resolved"
+            }
+          ],
+          "handoffs": [],
+          "memory": {
+            "enabled": true,
+            "scopes": [
+              "agent",
+              "workspace",
+              "session"
+            ],
+            "kinds": [
+              "semantic",
+              "procedural",
+              "episodic"
+            ],
+            "sharedBlockIds": [],
+            "topK": 12,
+            "contextBudget": 1800,
+            "writesUserMessages": true,
+            "writesAssistantMessages": true
+          },
+          "learning": {
+            "mode": "supervised",
+            "minConfidence": 0.84,
+            "promoteAfter": 4,
+            "scopes": [
+              "agent",
+              "workspace"
+            ],
+            "reviewRequiredFor": [
+              "safety",
+              "procedure",
+              "code-review"
+            ]
+          },
+          "sandbox": {
+            "mode": "docker",
+            "network": "none",
+            "root": ".omega/workspace",
+            "timeoutMs": 120000,
+            "inheritEnv": false,
+            "commandAllowlist": [
+              "node",
+              "python3",
+              "pnpm",
+              "npm",
+              "git",
+              "rg"
+            ]
+          },
+          "permissions": {
+            "maxRisk": "low",
+            "approvalRequiredTools": [],
+            "permissionRequirements": [],
+            "authRequirements": [],
+            "evidenceRequiredTools": [
+              "terminal_exec",
+              "terminal_read",
+              "terminal_write",
+              "terminal_list"
+            ],
+            "dataClasses": []
+          },
+          "issues": []
+        }
+      },
+      "gates": [
+        {
+          "id": "contract",
+          "kind": "contract",
+          "name": "Agent contract captured",
+          "status": "passed",
+          "required": true,
+          "summary": "Contract contract_c5d5de29521d is ready.",
+          "evidenceIds": [
+            "acv_4ecd84188f47"
+          ],
+          "metadata": {
+            "contractId": "contract_c5d5de29521d",
+            "contractFingerprint": "c5d5de29521d8dd5d596fddb3fd71e6142c94713964e87d5e4f8ba2ecd73c129"
+          }
+        },
+        {
+          "id": "contract_policy",
+          "kind": "contract_policy",
+          "name": "Contract policy passed",
+          "status": "warning",
+          "required": false,
+          "summary": "No AgentContract policy result is attached.",
+          "evidenceIds": []
+        },
+        {
+          "id": "prompt_version",
+          "kind": "prompt_version",
+          "name": "Prompt version pinned",
+          "status": "warning",
+          "required": false,
+          "summary": "No PromptVersion is attached to this release.",
+          "evidenceIds": []
+        },
+        {
+          "id": "sdk_conformance",
+          "kind": "sdk_conformance",
+          "name": "Generated SDK conformance passed",
+          "status": "waived",
+          "required": false,
+          "summary": "Generated SDK conformance evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "portable_conformance",
+          "kind": "portable_conformance",
+          "name": "Portable common layer conformance passed",
+          "status": "waived",
+          "required": false,
+          "summary": "Portable common layer conformance evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "framework_check",
+          "kind": "framework_check",
+          "name": "Framework bundle conformance passed",
+          "status": "warning",
+          "required": false,
+          "summary": "No framework bundle check result is attached.",
+          "evidenceIds": []
+        },
+        {
+          "id": "deployment",
+          "kind": "deployment",
+          "name": "Deployment target ready",
+          "status": "warning",
+          "required": false,
+          "summary": "No deployment target is attached.",
+          "evidenceIds": []
+        },
+        {
+          "id": "eval",
+          "kind": "eval",
+          "name": "Eval suites passed",
+          "status": "passed",
+          "required": false,
+          "summary": "1 agent eval suite, 0 workflow eval suites, and 0 online eval windows passed.",
+          "evidenceIds": [
+            "eval_nightguard-ai-smoke-eval"
+          ],
+          "metadata": {
+            "score": 1,
+            "agentEvalSuites": 1,
+            "workflowEvalSuites": 0,
+            "onlineEvalWindows": 0,
+            "requireWorkflowEvalPass": false,
+            "requireSharedMemoryLeaseEvidence": false,
+            "requireSharedMemoryLeaseSafety": false,
+            "sharedMemoryLease": {
+              "judges": 0,
+              "passedJudges": 0,
+              "failedJudges": 0,
+              "reviews": 0,
+              "passedReviews": 0,
+              "failedReviews": 0,
+              "warningReviews": 0,
+              "records": 0,
+              "blocks": 0,
+              "refs": 0,
+              "failedRefs": 0,
+              "failedChecks": 0,
+              "leaseIds": [],
+              "holderAgentIds": [],
+              "actorAgentIds": [],
+              "operations": [],
+              "issues": [],
+              "ready": false
+            },
+            "failed": 0
+          }
+        },
+        {
+          "id": "benchmark",
+          "kind": "benchmark",
+          "name": "Benchmark readiness passed",
+          "status": "waived",
+          "required": false,
+          "summary": "Benchmark evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "model_provider",
+          "kind": "model_provider",
+          "name": "Model provider smoke passed",
+          "status": "waived",
+          "required": false,
+          "summary": "Model provider smoke evidence is not required by this release policy.",
+          "evidenceIds": [],
+          "metadata": {
+            "requireModelProviderSmokeEvidence": false,
+            "requireModelProviderSmokeReady": false,
+            "requireModelProviderSmokeChallenge": false
+          }
+        },
+        {
+          "id": "realtime_provider",
+          "kind": "realtime_provider",
+          "name": "Realtime provider conformance passed",
+          "status": "waived",
+          "required": false,
+          "summary": "Realtime provider conformance evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "robotics_provider",
+          "kind": "robotics_provider",
+          "name": "Robotics provider conformance passed",
+          "status": "waived",
+          "required": false,
+          "summary": "Robotics provider conformance evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "workflow_runtime_provider",
+          "kind": "workflow_runtime_provider",
+          "name": "Workflow runtime provider conformance passed",
+          "status": "waived",
+          "required": false,
+          "summary": "Workflow runtime provider conformance evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "agent_orchestration_receipt",
+          "kind": "agent_orchestration_receipt",
+          "name": "Agent orchestration receipt ready",
+          "status": "waived",
+          "required": false,
+          "summary": "Agent orchestration receipt evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "delegated_work",
+          "kind": "delegated_work",
+          "name": "Delegated work evidence passed",
+          "status": "waived",
+          "required": false,
+          "summary": "Delegated-work evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "shared_memory_lease_learning",
+          "kind": "shared_memory_lease_learning",
+          "name": "Shared-memory lease learning adopted",
+          "status": "waived",
+          "required": false,
+          "summary": "Shared-memory lease learning proof is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "simulation",
+          "kind": "simulation",
+          "name": "Simulation scenarios passed",
+          "status": "passed",
+          "required": false,
+          "summary": "1 simulation scenario passed.",
+          "evidenceIds": [
+            "sim_nightguard-ai-operator-rehearsal"
+          ],
+          "metadata": {
+            "score": 1
+          }
+        },
+        {
+          "id": "optimization",
+          "kind": "optimization",
+          "name": "Optimization evidence reviewed",
+          "status": "warning",
+          "required": false,
+          "summary": "No agent or workflow optimization result is attached.",
+          "evidenceIds": []
+        },
+        {
+          "id": "model_route_policy",
+          "kind": "model_route_policy",
+          "name": "Model route policy evidence reviewed",
+          "status": "waived",
+          "required": false,
+          "summary": "Model route policy evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "app_proof_promotion_delta",
+          "kind": "app_proof_promotion_delta",
+          "name": "App proof promotion delta reviewed",
+          "status": "waived",
+          "required": false,
+          "summary": "App proof promotion delta is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "workflow_room_proof_repair_execution",
+          "kind": "workflow_room_proof_repair_execution",
+          "name": "Workflow-room proof repair execution closed",
+          "status": "waived",
+          "required": false,
+          "summary": "Workflow-room proof repair execution evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "ship_cockpit_route_dispatch",
+          "kind": "ship_cockpit_route_dispatch",
+          "name": "Ship cockpit route dispatch closed",
+          "status": "waived",
+          "required": false,
+          "summary": "Ship cockpit route dispatch evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "launch_evidence_command_center",
+          "kind": "launch_evidence_command_center",
+          "name": "Launch evidence command center ready",
+          "status": "waived",
+          "required": false,
+          "summary": "Launch evidence command center evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "communication_profile",
+          "kind": "communication_profile",
+          "name": "Workflow communication profile evidence reviewed",
+          "status": "waived",
+          "required": false,
+          "summary": "Workflow communication profile evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "communication_policy",
+          "kind": "communication_policy",
+          "name": "Workflow communication policy evidence reviewed",
+          "status": "waived",
+          "required": false,
+          "summary": "Workflow communication policy evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "a2a_trust",
+          "kind": "a2a_trust",
+          "name": "Agent-to-agent trust dispatch evidence reviewed",
+          "status": "waived",
+          "required": false,
+          "summary": "Agent-to-agent trust dispatch evidence is not required by this release policy.",
+          "evidenceIds": []
+        },
+        {
+          "id": "a2a_trust_recovery",
+          "kind": "a2a_trust_recovery",
+          "name": "Agent-to-agent trust recovery closure rehearsed",
+          "status": "waived",
+          "required": false,
+          "summary": "Agent-to-agent trust recovery closure is not required by this release policy.",
+          "evidenceIds": [],
+          "metadata": {
+            "required": false,
+            "requireClosure": false,
+            "requireRehearsal": false,
+            "requireFreshness": false,
+            "requireNoDrift": false
+          }
+        },
+        {
+          "id": "manual_approval",
+          "kind": "manual_approval",
+          "name": "Manual release approval",
+          "status": "warning",
+          "required": false,
+          "summary": "No approved release review is attached.",
+          "evidenceIds": []
+        },
+        {
+          "id": "rollback",
+          "kind": "rollback",
+          "name": "Rollback reference",
+          "status": "warning",
+          "required": false,
+          "summary": "No rollback release reference attached.",
+          "evidenceIds": []
+        }
+      ],
+      "evidence": [
+        {
+          "id": "agent_nightguard-ai",
+          "kind": "agent_spec",
+          "fingerprint": "9f6633a4fcda75d7d641d26611b6698dcc22ae8c525c594d373d7fa194bff6a6",
+          "summary": "AgentSpec nightguard-ai"
+        },
+        {
+          "id": "acv_4ecd84188f47",
+          "kind": "contract_version",
+          "status": "ready",
+          "fingerprint": "c5d5de29521d8dd5d596fddb3fd71e6142c94713964e87d5e4f8ba2ecd73c129",
+          "summary": "Contract contract_c5d5de29521d ready"
+        },
+        {
+          "id": "eval_nightguard-ai-smoke-eval",
+          "kind": "eval_suite",
+          "status": "passed",
+          "passed": true,
+          "score": 1,
+          "summary": "nightguard-ai-smoke-eval: 6/6 cases passed",
+          "metadata": {
+            "source": "omega.init",
+            "category": "engineering",
+            "signals": [
+              "terminal"
+            ],
+            "lifecycleStages": [
+              "create",
+              "connect",
+              "prove",
+              "operate",
+              "learn",
+              "ship"
+            ],
+            "omegaSchemaVersion": "2026-05-25",
+            "omegaSchemaArtifactKind": "eval_suite"
+          }
+        },
+        {
+          "id": "sim_nightguard-ai-operator-rehearsal",
+          "kind": "simulation_scenario",
+          "status": "passed",
+          "passed": true,
+          "score": 1,
+          "summary": "nightguard-ai-operator-rehearsal: 3/3 turns passed"
+        }
+      ],
+      "approvals": [],
+      "artifacts": [],
+      "metadata": {
+        "model": "ollama:qwen2.5-coder:3b",
+        "workflowRunId": "workflow_run_35f588dd-61b4-40a2-9278-3089b2575069",
+        "workflowTraceId": "trace_9a4a4331-d1e1-4955-a22d-8cc9fb511603",
+        "contractStatus": "ready",
+        "evidenceRefs": [
+          ".omega/evidence/contract-proof.json",
+          ".omega/evidence/workflow-proof.json",
+          ".omega/evidence/eval-proof.json",
+          ".omega/evidence/simulation-proof.json"
+        ]
+      }
+    }
+  ]
+}

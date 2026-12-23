@@ -1,0 +1,43 @@
+{
+  "agents": [
+    "../agents/nightguard-ai.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/nightguard-ai.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "nightguard-ai-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightguard-ai-framework",
+            "role": "baseline",
+            "workflowId": "nightguard-ai-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/nightguard-ai-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "nightguard-ai-framework",
+        "optimizer": "workflow",
+        "workflowId": "nightguard-ai-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/nightguard-ai-framework-nightguard-ai-workflow-workflow-eval.json"
+  ]
+}

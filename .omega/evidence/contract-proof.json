@@ -1,0 +1,127 @@
+{
+  "id": "contract_c5d5de29521d",
+  "agentId": "nightguard-ai",
+  "agentName": "NightGuard AI",
+  "fingerprint": "c5d5de29521d8dd5d596fddb3fd71e6142c94713964e87d5e4f8ba2ecd73c129",
+  "status": "ready",
+  "generatedAt": "2026-12-22T17:29:32.040Z",
+  "model": {
+    "id": "ollama:qwen2.5-coder:3b",
+    "status": "resolved",
+    "supportedModalities": [
+      "text",
+      "image"
+    ]
+  },
+  "modalities": [
+    "text"
+  ],
+  "tools": [
+    {
+      "kind": "tool",
+      "id": "terminal_exec",
+      "status": "resolved",
+      "risk": "low",
+      "requiresApproval": false,
+      "evidenceRequired": true
+    },
+    {
+      "kind": "tool",
+      "id": "terminal_read",
+      "status": "resolved",
+      "risk": "low",
+      "requiresApproval": false,
+      "evidenceRequired": true
+    },
+    {
+      "kind": "tool",
+      "id": "terminal_write",
+      "status": "resolved",
+      "risk": "low",
+      "requiresApproval": false,
+      "evidenceRequired": true
+    },
+    {
+      "kind": "tool",
+      "id": "terminal_list",
+      "status": "resolved",
+      "risk": "low",
+      "requiresApproval": false,
+      "evidenceRequired": true
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "repo-inspection",
+      "status": "resolved"
+    },
+    {
+      "kind": "skill",
+      "id": "test-driven-debugging",
+      "status": "resolved"
+    }
+  ],
+  "handoffs": [],
+  "memory": {
+    "enabled": true,
+    "scopes": [
+      "agent",
+      "workspace",
+      "session"
+    ],
+    "kinds": [
+      "semantic",
+      "procedural",
+      "episodic"
+    ],
+    "sharedBlockIds": [],
+    "topK": 12,
+    "contextBudget": 1800,
+    "writesUserMessages": true,
+    "writesAssistantMessages": true
+  },
+  "learning": {
+    "mode": "supervised",
+    "minConfidence": 0.84,
+    "promoteAfter": 4,
+    "scopes": [
+      "agent",
+      "workspace"
+    ],
+    "reviewRequiredFor": [
+      "safety",
+      "procedure",
+      "code-review"
+    ]
+  },
+  "sandbox": {
+    "mode": "docker",
+    "network": "none",
+    "root": ".omega/workspace",
+    "timeoutMs": 120000,
+    "inheritEnv": false,
+    "commandAllowlist": [
+      "node",
+      "python3",
+      "pnpm",
+      "npm",
+      "git",
+      "rg"
+    ]
+  },
+  "permissions": {
+    "maxRisk": "low",
+    "approvalRequiredTools": [],
+    "permissionRequirements": [],
+    "authRequirements": [],
+    "evidenceRequiredTools": [
+      "terminal_exec",
+      "terminal_read",
+      "terminal_write",
+      "terminal_list"
+    ],
+    "dataClasses": []
+  },
+  "issues": []
+}

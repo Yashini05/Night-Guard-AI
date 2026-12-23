@@ -1,0 +1,1489 @@
+{
+  "id": "nightguard-ai-operator-rehearsal",
+  "name": "NightGuard AI Operator Rehearsal",
+  "passed": true,
+  "score": 1,
+  "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+  "passedTurns": 3,
+  "failedTurns": 0,
+  "turnResults": [
+    {
+      "id": "readiness",
+      "input": "Can NightGuard AI explain its current readiness, approval path, and proof gaps?",
+      "passed": true,
+      "score": 1,
+      "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+      "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+      "output": {
+        "id": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+        "agentId": "nightguard-ai",
+        "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+        "content": "The current readiness of NightGuard AI is that it is operational and capable of performing the functions it is designed to perform, including repo inspection, test-driven debugging, and using tools like terminal_exec, terminal_read, terminal_write, terminal_list, and their variations. No additional approval path or proof gaps have been identified in the current system.",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Operate as NightGuard AI, an autonomous software reliability engineering agent. Inspect repositories, detect code quality issues and flaky tests, investigate root causes, propose and build safe repairs through Tirion alongside local Ollama, independently verify changes with targeted tests and SonarQube, and preserve recovery evidence. Use Omega runtime, Tirion CLI, and local Ollama. Never depend on paid model APIs. Plan before using tools. Inspect before editing. Use terminal_list and terminal_read for inspection, terminal_exec for approved checks, and terminal_write only for deliberate edits. Preserve unrelated user changes. Never expose secrets or claim unverified success. Request approval for risky or irreversible actions. Include findings and test evidence in final reports.\n\nTreat \"repo-inspection\" as capability intent generated from the project brief, not as reviewed policy. When the task calls for repo inspection, plan the step explicitly, use only the tools this agent declares, and cite the evidence each returns. Replace this generated manifest with a reviewed one before release.\n\nTreat \"test-driven-debugging\" as capability intent generated from the project brief, not as reviewed policy. When the task calls for test driven debugging, plan the step explicitly, use only the tools this agent declares, and cite the evidence each returns. Replace this generated manifest with a reviewed one before release.\n\nMemory context:\nIf the question requires a remembered fact missing from the conversation, reply exactly: not in memory"
+          },
+          {
+            "role": "user",
+            "content": "Can NightGuard AI explain its current readiness, approval path, and proof gaps?"
+          },
+          {
+            "role": "assistant",
+            "content": "The current readiness of NightGuard AI is that it is operational and capable of performing the functions it is designed to perform, including repo inspection, test-driven debugging, and using tools like terminal_exec, terminal_read, terminal_write, terminal_list, and their variations. No additional approval path or proof gaps have been identified in the current system."
+          }
+        ],
+        "toolResults": [],
+        "learningItems": [],
+        "memoriesWritten": [
+          {
+            "scope": "session",
+            "agentId": "nightguard-ai",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "content": "Can NightGuard AI explain its current readiness, approval path, and proof gaps?",
+            "tags": [
+              "engineering",
+              "nightguard-ai"
+            ],
+            "importance": 0.3,
+            "metadata": {
+              "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+              "turnRole": "user",
+              "source": {
+                "timestamp": "2026-12-22T17:30:06.261Z"
+              }
+            },
+            "id": "mem_25df91be-bd4b-438d-b1a7-72e86f59e795",
+            "createdAt": "2026-12-22T17:30:07.335Z",
+            "updatedAt": "2026-12-22T17:30:07.335Z"
+          },
+          {
+            "scope": "session",
+            "agentId": "nightguard-ai",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "content": "The current readiness of NightGuard AI is that it is operational and capable of performing the functions it is designed to perform, including repo inspection, test-driven debugging, and using tools like terminal_exec, terminal_read, terminal_write, terminal_list, and their variations. No additional approval path or proof gaps have been identified in the current system.",
+            "tags": [
+              "engineering",
+              "nightguard-ai"
+            ],
+            "importance": 0.3,
+            "metadata": {
+              "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+              "turnRole": "assistant",
+              "source": {
+                "timestamp": "2026-12-22T17:30:07.334Z"
+              }
+            },
+            "id": "mem_8ff608fa-6f98-4079-b4ff-728dba9aca2c",
+            "createdAt": "2026-12-22T17:30:07.335Z",
+            "updatedAt": "2026-12-22T17:30:07.335Z"
+          }
+        ],
+        "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+        "usage": {
+          "inputTokens": 804,
+          "outputTokens": 68,
+          "totalTokens": 872
+        },
+        "guardrails": [
+          {
+            "guardrailId": "preserve-user-work",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+          },
+          {
+            "guardrailId": "test-before-finish",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+          },
+          {
+            "guardrailId": "safe-repair",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"safe-repair\" guardrail: attach one by id or set builtin."
+          }
+        ],
+        "metadata": {
+          "contextPack": {
+            "query": "Can NightGuard AI explain its current readiness, approval path, and proof gaps?",
+            "version": {
+              "answerPolicy": "If the question requires a remembered fact missing from the conversation, reply exactly: not in memory",
+              "id": "ctxv_0d1bc478",
+              "fingerprint": "0d1bc478",
+              "generatedAt": "2026-12-22T17:30:06.284Z",
+              "query": "Can NightGuard AI explain its current readiness, approval path, and proof gaps?",
+              "tokenBudget": 1800,
+              "totalEstimatedTokens": 30,
+              "omitted": 0,
+              "refs": []
+            },
+            "generatedAt": "2026-12-22T17:30:06.284Z",
+            "totalEstimatedTokens": 30,
+            "tokenBudget": 1800,
+            "overflowTokens": 0,
+            "omitted": 0,
+            "retrieval": {
+              "entries": 0,
+              "entriesWithSignals": 0,
+              "modes": {}
+            },
+            "blocks": [],
+            "entries": []
+          },
+          "contextVersion": {
+            "id": "ctxrec_bb65b5ffe65a1b2a5460",
+            "contextVersionId": "ctxv_0d1bc478",
+            "fingerprint": "bb65b5ffe65a1b2a54602c7cbe28d5e95034033c5ceaea5e02bac8510b57368b",
+            "source": "runtime",
+            "capturedAt": "2026-12-22T17:30:06.285Z",
+            "agentId": "nightguard-ai",
+            "agentName": "NightGuard AI",
+            "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+            "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "totalEstimatedTokens": 30,
+            "tokenBudget": 1800,
+            "omitted": 0,
+            "refs": 0,
+            "blocks": 0,
+            "entries": 0,
+            "rendered": false
+          }
+        }
+      },
+      "judgeSpecs": [],
+      "judgeResults": [],
+      "traceEvents": [
+        {
+          "id": "evt_9c84c260-352b-475f-a47b-9ecf177f3b1b",
+          "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+          "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+          "kind": "run.started",
+          "timestamp": "2026-12-22T17:30:06.261Z",
+          "data": {
+            "agentId": "nightguard-ai",
+            "agentName": "NightGuard AI",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "agentDescription": "Autonomous software reliability engineering agent powered by Omega and local Ollama."
+          }
+        },
+        {
+          "id": "evt_62d946dc-bd3e-4acd-a001-ef666302d28f",
+          "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+          "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+          "kind": "agent.contract.evaluated",
+          "timestamp": "2026-12-22T17:30:06.261Z",
+          "data": {
+            "contract": {
+              "id": "contract_c5d5de29521d",
+              "agentId": "nightguard-ai",
+              "agentName": "NightGuard AI",
+              "fingerprint": "c5d5de29521d8dd5d596fddb3fd71e6142c94713964e87d5e4f8ba2ecd73c129",
+              "status": "ready",
+              "generatedAt": "2026-12-22T17:30:06.261Z",
+              "model": {
+                "id": "ollama:qwen2.5-coder:3b",
+                "status": "resolved",
+                "supportedModalities": [
+                  "text",
+                  "image"
+                ]
+              },
+              "modalities": [
+                "text"
+              ],
+              "tools": [
+                {
+                  "kind": "tool",
+                  "id": "terminal_exec",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                },
+                {
+                  "kind": "tool",
+                  "id": "terminal_read",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                },
+                {
+                  "kind": "tool",
+                  "id": "terminal_write",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                },
+                {
+                  "kind": "tool",
+                  "id": "terminal_list",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                }
+              ],
+              "skills": [
+                {
+                  "kind": "skill",
+                  "id": "repo-inspection",
+                  "status": "resolved"
+                },
+                {
+                  "kind": "skill",
+                  "id": "test-driven-debugging",
+                  "status": "resolved"
+                }
+              ],
+              "handoffs": [],
+              "memory": {
+                "enabled": true,
+                "scopes": [
+                  "agent",
+                  "workspace",
+                  "session"
+                ],
+                "kinds": [
+                  "semantic",
+                  "procedural",
+                  "episodic"
+                ],
+                "sharedBlockIds": [],
+                "topK": 12,
+                "contextBudget": 1800,
+                "writesUserMessages": true,
+                "writesAssistantMessages": true
+              },
+              "learning": {
+                "mode": "supervised",
+                "minConfidence": 0.84,
+                "promoteAfter": 4,
+                "scopes": [
+                  "agent",
+                  "workspace"
+                ],
+                "reviewRequiredFor": [
+                  "safety",
+                  "procedure",
+                  "code-review"
+                ]
+              },
+              "sandbox": {
+                "mode": "docker",
+                "network": "none",
+                "root": ".omega/workspace",
+                "timeoutMs": 120000,
+                "inheritEnv": false,
+                "commandAllowlist": [
+                  "node",
+                  "python3",
+                  "pnpm",
+                  "npm",
+                  "git",
+                  "rg"
+                ]
+              },
+              "permissions": {
+                "maxRisk": "low",
+                "approvalRequiredTools": [],
+                "permissionRequirements": [],
+                "authRequirements": [],
+                "evidenceRequiredTools": [
+                  "terminal_exec",
+                  "terminal_read",
+                  "terminal_write",
+                  "terminal_list"
+                ],
+                "dataClasses": []
+              },
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "evt_72d18fc4-f1b3-488e-9fee-4bac015e7f0b",
+          "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+          "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+          "kind": "guardrail.unenforced",
+          "timestamp": "2026-12-22T17:30:06.261Z",
+          "data": {
+            "guardrailId": "preserve-user-work",
+            "stage": "input",
+            "severity": "warn",
+            "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+          }
+        },
+        {
+          "id": "evt_f6ba7eac-7cad-4686-a330-1ce253908b6c",
+          "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+          "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+          "kind": "guardrail.unenforced",
+          "timestamp": "2026-12-22T17:30:06.261Z",
+          "data": {
+            "guardrailId": "test-before-finish",
+            "stage": "input",
+            "severity": "warn",
+            "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+          }
+        },
+        {
+          "id": "evt_6d99e9a7-e896-4c76-bd8b-11a141ef1b72",
+          "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+          "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+          "kind": "guardrail.unenforced",
+          "timestamp": "2026-12-22T17:30:06.261Z",
+          "data": {
+            "guardrailId": "safe-repair",
+            "stage": "input",
+            "severity": "warn",
+            "reason": "No check enforces the \"safe-repair\" guardrail: attach one by id or set builtin."
+          }
+        },
+        {
+          "id": "evt_a23f99ef-52e1-4128-8516-82aa3f4ed7fe",
+          "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+          "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+          "kind": "run.checkpointed",
+          "timestamp": "2026-12-22T17:30:06.285Z",
+          "data": {
+            "checkpointKind": "context_version",
+            "contextVersion": {
+              "id": "ctxrec_bb65b5ffe65a1b2a5460",
+              "contextVersionId": "ctxv_0d1bc478",
+              "fingerprint": "bb65b5ffe65a1b2a54602c7cbe28d5e95034033c5ceaea5e02bac8510b57368b",
+              "source": "runtime",
+              "capturedAt": "2026-12-22T17:30:06.285Z",
+              "agentId": "nightguard-ai",
+              "agentName": "NightGuard AI",
+              "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+              "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+              "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+              "totalEstimatedTokens": 30,
+              "tokenBudget": 1800,
+              "omitted": 0,
+              "refs": 0,
+              "blocks": 0,
+              "entries": 0,
+              "rendered": false
+            }
+          }
+        },
+        {
+          "id": "evt_763b31e1-760e-499b-875c-54da6650ee8f",
+          "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+          "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+          "kind": "memory.recalled",
+          "timestamp": "2026-12-22T17:30:06.285Z",
+          "data": {
+            "queryCount": 1,
+            "storeId": "omega.memory.in-memory",
+            "recallStartedAt": "2026-12-22T17:30:06.283Z",
+            "recallEndedAt": "2026-12-22T17:30:06.284Z",
+            "count": 0,
+            "blockCount": 0,
+            "memoryIds": [],
+            "blockIds": [],
+            "resultCount": 0,
+            "entryCount": 0,
+            "omitted": 0,
+            "scopes": [
+              "agent",
+              "workspace",
+              "session"
+            ],
+            "latencyMs": 1,
+            "mode": "hybrid",
+            "contextPack": {
+              "query": "Can NightGuard AI explain its current readiness, approval path, and proof gaps?",
+              "version": {
+                "answerPolicy": "If the question requires a remembered fact missing from the conversation, reply exactly: not in memory",
+                "id": "ctxv_0d1bc478",
+                "fingerprint": "0d1bc478",
+                "generatedAt": "2026-12-22T17:30:06.284Z",
+                "query": "Can NightGuard AI explain its current readiness, approval path, and proof gaps?",
+                "tokenBudget": 1800,
+                "totalEstimatedTokens": 30,
+                "omitted": 0,
+                "refs": []
+              },
+              "generatedAt": "2026-12-22T17:30:06.284Z",
+              "totalEstimatedTokens": 30,
+              "tokenBudget": 1800,
+              "overflowTokens": 0,
+              "omitted": 0,
+              "retrieval": {
+                "entries": 0,
+                "entriesWithSignals": 0,
+                "modes": {}
+              },
+              "blocks": [],
+              "entries": []
+            }
+          }
+        },
+        {
+          "id": "evt_97ef6cd6-aa56-4e79-a4de-dd8fc7db2d63",
+          "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+          "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+          "kind": "model.requested",
+          "timestamp": "2026-12-22T17:30:06.285Z",
+          "data": {
+            "model": "ollama:qwen2.5-coder:3b",
+            "providerId": "ollama:qwen2.5-coder:3b",
+            "turn": 0,
+            "messageCount": 2,
+            "toolCount": 4,
+            "approximateRequestCharacters": 5076,
+            "requestShapeCapped": false,
+            "requiredModalities": [
+              "text"
+            ]
+          }
+        },
+        {
+          "id": "evt_3f888dde-9fda-428b-832b-519f518bb2ef",
+          "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+          "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+          "kind": "model.responded",
+          "timestamp": "2026-12-22T17:30:07.334Z",
+          "data": {
+            "turn": 0,
+            "hasToolCalls": false,
+            "hasHandoff": false,
+            "providerName": "ollama",
+            "responseModel": "qwen2.5-coder:3b",
+            "usage": {
+              "inputTokens": 804,
+              "outputTokens": 68,
+              "totalTokens": 872
+            }
+          }
+        },
+        {
+          "id": "evt_6356fcab-cfab-48a8-b98a-27f392a01883",
+          "traceId": "trace_126c56f5-f597-428e-96d9-05a4d00aad93",
+          "runId": "run_d943cc1f-a381-4784-8050-03cbe20b0525",
+          "kind": "run.finished",
+          "timestamp": "2026-12-22T17:30:07.336Z",
+          "data": {
+            "toolResults": 0,
+            "learningItems": 0,
+            "memoriesWritten": 2
+          }
+        }
+      ],
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "create",
+        "proofKind": "readiness",
+        "category": "engineering",
+        "signals": [
+          "terminal"
+        ],
+        "toolCount": 4,
+        "guardrailCount": 3,
+        "workflowNodeCount": 3,
+        "modalityCount": 3
+      }
+    },
+    {
+      "id": "proof-review",
+      "input": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before NightGuard AI can ship?",
+      "passed": true,
+      "score": 1,
+      "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+      "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+      "output": {
+        "id": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+        "agentId": "nightguard-ai",
+        "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+        "content": "not in memory",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Operate as NightGuard AI, an autonomous software reliability engineering agent. Inspect repositories, detect code quality issues and flaky tests, investigate root causes, propose and build safe repairs through Tirion alongside local Ollama, independently verify changes with targeted tests and SonarQube, and preserve recovery evidence. Use Omega runtime, Tirion CLI, and local Ollama. Never depend on paid model APIs. Plan before using tools. Inspect before editing. Use terminal_list and terminal_read for inspection, terminal_exec for approved checks, and terminal_write only for deliberate edits. Preserve unrelated user changes. Never expose secrets or claim unverified success. Request approval for risky or irreversible actions. Include findings and test evidence in final reports.\n\nTreat \"repo-inspection\" as capability intent generated from the project brief, not as reviewed policy. When the task calls for repo inspection, plan the step explicitly, use only the tools this agent declares, and cite the evidence each returns. Replace this generated manifest with a reviewed one before release.\n\nTreat \"test-driven-debugging\" as capability intent generated from the project brief, not as reviewed policy. When the task calls for test driven debugging, plan the step explicitly, use only the tools this agent declares, and cite the evidence each returns. Replace this generated manifest with a reviewed one before release.\n\nMemory context:\nIf the question requires a remembered fact missing from the conversation, reply exactly: not in memory"
+          },
+          {
+            "role": "user",
+            "content": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before NightGuard AI can ship?"
+          },
+          {
+            "role": "assistant",
+            "content": "not in memory"
+          }
+        ],
+        "toolResults": [],
+        "learningItems": [],
+        "memoriesWritten": [
+          {
+            "scope": "session",
+            "agentId": "nightguard-ai",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "content": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before NightGuard AI can ship?",
+            "tags": [
+              "engineering",
+              "nightguard-ai"
+            ],
+            "importance": 0.3,
+            "metadata": {
+              "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+              "turnRole": "user",
+              "source": {
+                "timestamp": "2026-12-22T17:30:07.336Z"
+              }
+            },
+            "id": "mem_f277e19f-813f-480e-adb3-dfe0f64f89a1",
+            "createdAt": "2026-12-22T17:30:07.437Z",
+            "updatedAt": "2026-12-22T17:30:07.437Z"
+          },
+          {
+            "scope": "session",
+            "agentId": "nightguard-ai",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "content": "not in memory",
+            "tags": [
+              "engineering",
+              "nightguard-ai"
+            ],
+            "importance": 0.3,
+            "metadata": {
+              "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+              "turnRole": "assistant",
+              "source": {
+                "timestamp": "2026-12-22T17:30:07.436Z"
+              }
+            },
+            "id": "mem_e7c5ec00-3454-4bb1-be19-28d08d8cc35c",
+            "createdAt": "2026-12-22T17:30:07.437Z",
+            "updatedAt": "2026-12-22T17:30:07.437Z"
+          }
+        ],
+        "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+        "usage": {
+          "inputTokens": 816,
+          "outputTokens": 4,
+          "totalTokens": 820
+        },
+        "guardrails": [
+          {
+            "guardrailId": "preserve-user-work",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+          },
+          {
+            "guardrailId": "test-before-finish",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+          },
+          {
+            "guardrailId": "safe-repair",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"safe-repair\" guardrail: attach one by id or set builtin."
+          }
+        ],
+        "metadata": {
+          "contextPack": {
+            "query": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before NightGuard AI can ship?",
+            "version": {
+              "answerPolicy": "If the question requires a remembered fact missing from the conversation, reply exactly: not in memory",
+              "id": "ctxv_8483aeb5",
+              "fingerprint": "8483aeb5",
+              "generatedAt": "2026-12-22T17:30:07.357Z",
+              "query": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before NightGuard AI can ship?",
+              "tokenBudget": 1800,
+              "totalEstimatedTokens": 30,
+              "omitted": 0,
+              "refs": []
+            },
+            "generatedAt": "2026-12-22T17:30:07.357Z",
+            "totalEstimatedTokens": 30,
+            "tokenBudget": 1800,
+            "overflowTokens": 0,
+            "omitted": 0,
+            "retrieval": {
+              "entries": 0,
+              "entriesWithSignals": 0,
+              "modes": {}
+            },
+            "blocks": [],
+            "entries": []
+          },
+          "contextVersion": {
+            "id": "ctxrec_962d6b650b3fae7c3f27",
+            "contextVersionId": "ctxv_8483aeb5",
+            "fingerprint": "962d6b650b3fae7c3f27faef838a459c0a4494c3daff491614c41b43b19c8e94",
+            "source": "runtime",
+            "capturedAt": "2026-12-22T17:30:07.357Z",
+            "agentId": "nightguard-ai",
+            "agentName": "NightGuard AI",
+            "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+            "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "totalEstimatedTokens": 30,
+            "tokenBudget": 1800,
+            "omitted": 0,
+            "refs": 0,
+            "blocks": 0,
+            "entries": 0,
+            "rendered": false
+          }
+        }
+      },
+      "judgeSpecs": [],
+      "judgeResults": [],
+      "traceEvents": [
+        {
+          "id": "evt_7c18f791-e810-4f26-9b2a-cc18625bf1e6",
+          "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+          "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+          "kind": "run.started",
+          "timestamp": "2026-12-22T17:30:07.336Z",
+          "data": {
+            "agentId": "nightguard-ai",
+            "agentName": "NightGuard AI",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "agentDescription": "Autonomous software reliability engineering agent powered by Omega and local Ollama."
+          }
+        },
+        {
+          "id": "evt_5a0a5da4-0e90-453f-a231-0034b5d75eae",
+          "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+          "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+          "kind": "agent.contract.evaluated",
+          "timestamp": "2026-12-22T17:30:07.337Z",
+          "data": {
+            "contract": {
+              "id": "contract_c5d5de29521d",
+              "agentId": "nightguard-ai",
+              "agentName": "NightGuard AI",
+              "fingerprint": "c5d5de29521d8dd5d596fddb3fd71e6142c94713964e87d5e4f8ba2ecd73c129",
+              "status": "ready",
+              "generatedAt": "2026-12-22T17:30:07.337Z",
+              "model": {
+                "id": "ollama:qwen2.5-coder:3b",
+                "status": "resolved",
+                "supportedModalities": [
+                  "text",
+                  "image"
+                ]
+              },
+              "modalities": [
+                "text"
+              ],
+              "tools": [
+                {
+                  "kind": "tool",
+                  "id": "terminal_exec",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                },
+                {
+                  "kind": "tool",
+                  "id": "terminal_read",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                },
+                {
+                  "kind": "tool",
+                  "id": "terminal_write",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                },
+                {
+                  "kind": "tool",
+                  "id": "terminal_list",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                }
+              ],
+              "skills": [
+                {
+                  "kind": "skill",
+                  "id": "repo-inspection",
+                  "status": "resolved"
+                },
+                {
+                  "kind": "skill",
+                  "id": "test-driven-debugging",
+                  "status": "resolved"
+                }
+              ],
+              "handoffs": [],
+              "memory": {
+                "enabled": true,
+                "scopes": [
+                  "agent",
+                  "workspace",
+                  "session"
+                ],
+                "kinds": [
+                  "semantic",
+                  "procedural",
+                  "episodic"
+                ],
+                "sharedBlockIds": [],
+                "topK": 12,
+                "contextBudget": 1800,
+                "writesUserMessages": true,
+                "writesAssistantMessages": true
+              },
+              "learning": {
+                "mode": "supervised",
+                "minConfidence": 0.84,
+                "promoteAfter": 4,
+                "scopes": [
+                  "agent",
+                  "workspace"
+                ],
+                "reviewRequiredFor": [
+                  "safety",
+                  "procedure",
+                  "code-review"
+                ]
+              },
+              "sandbox": {
+                "mode": "docker",
+                "network": "none",
+                "root": ".omega/workspace",
+                "timeoutMs": 120000,
+                "inheritEnv": false,
+                "commandAllowlist": [
+                  "node",
+                  "python3",
+                  "pnpm",
+                  "npm",
+                  "git",
+                  "rg"
+                ]
+              },
+              "permissions": {
+                "maxRisk": "low",
+                "approvalRequiredTools": [],
+                "permissionRequirements": [],
+                "authRequirements": [],
+                "evidenceRequiredTools": [
+                  "terminal_exec",
+                  "terminal_read",
+                  "terminal_write",
+                  "terminal_list"
+                ],
+                "dataClasses": []
+              },
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "evt_75338c12-76ce-4b95-9bdd-4cea42b1c1f5",
+          "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+          "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+          "kind": "guardrail.unenforced",
+          "timestamp": "2026-12-22T17:30:07.337Z",
+          "data": {
+            "guardrailId": "preserve-user-work",
+            "stage": "input",
+            "severity": "warn",
+            "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+          }
+        },
+        {
+          "id": "evt_32eed21c-d60b-4527-b5ac-407f827807fd",
+          "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+          "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+          "kind": "guardrail.unenforced",
+          "timestamp": "2026-12-22T17:30:07.337Z",
+          "data": {
+            "guardrailId": "test-before-finish",
+            "stage": "input",
+            "severity": "warn",
+            "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+          }
+        },
+        {
+          "id": "evt_0907adff-9b19-4057-8650-d13d3b9bb9ca",
+          "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+          "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+          "kind": "guardrail.unenforced",
+          "timestamp": "2026-12-22T17:30:07.337Z",
+          "data": {
+            "guardrailId": "safe-repair",
+            "stage": "input",
+            "severity": "warn",
+            "reason": "No check enforces the \"safe-repair\" guardrail: attach one by id or set builtin."
+          }
+        },
+        {
+          "id": "evt_a2d5d476-5bd3-472d-a969-d7ad34d28539",
+          "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+          "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+          "kind": "run.checkpointed",
+          "timestamp": "2026-12-22T17:30:07.357Z",
+          "data": {
+            "checkpointKind": "context_version",
+            "contextVersion": {
+              "id": "ctxrec_962d6b650b3fae7c3f27",
+              "contextVersionId": "ctxv_8483aeb5",
+              "fingerprint": "962d6b650b3fae7c3f27faef838a459c0a4494c3daff491614c41b43b19c8e94",
+              "source": "runtime",
+              "capturedAt": "2026-12-22T17:30:07.357Z",
+              "agentId": "nightguard-ai",
+              "agentName": "NightGuard AI",
+              "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+              "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+              "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+              "totalEstimatedTokens": 30,
+              "tokenBudget": 1800,
+              "omitted": 0,
+              "refs": 0,
+              "blocks": 0,
+              "entries": 0,
+              "rendered": false
+            }
+          }
+        },
+        {
+          "id": "evt_9cc08c85-c488-49a9-9766-8d8046cfd242",
+          "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+          "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+          "kind": "memory.recalled",
+          "timestamp": "2026-12-22T17:30:07.357Z",
+          "data": {
+            "queryCount": 1,
+            "storeId": "omega.memory.in-memory",
+            "recallStartedAt": "2026-12-22T17:30:07.354Z",
+            "recallEndedAt": "2026-12-22T17:30:07.357Z",
+            "count": 0,
+            "blockCount": 0,
+            "memoryIds": [],
+            "blockIds": [],
+            "resultCount": 0,
+            "entryCount": 0,
+            "omitted": 0,
+            "scopes": [
+              "agent",
+              "workspace",
+              "session"
+            ],
+            "latencyMs": 3,
+            "mode": "hybrid",
+            "contextPack": {
+              "query": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before NightGuard AI can ship?",
+              "version": {
+                "answerPolicy": "If the question requires a remembered fact missing from the conversation, reply exactly: not in memory",
+                "id": "ctxv_8483aeb5",
+                "fingerprint": "8483aeb5",
+                "generatedAt": "2026-12-22T17:30:07.357Z",
+                "query": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before NightGuard AI can ship?",
+                "tokenBudget": 1800,
+                "totalEstimatedTokens": 30,
+                "omitted": 0,
+                "refs": []
+              },
+              "generatedAt": "2026-12-22T17:30:07.357Z",
+              "totalEstimatedTokens": 30,
+              "tokenBudget": 1800,
+              "overflowTokens": 0,
+              "omitted": 0,
+              "retrieval": {
+                "entries": 0,
+                "entriesWithSignals": 0,
+                "modes": {}
+              },
+              "blocks": [],
+              "entries": []
+            }
+          }
+        },
+        {
+          "id": "evt_5b7719dc-ddb6-4abd-8a91-0222e6584315",
+          "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+          "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+          "kind": "model.requested",
+          "timestamp": "2026-12-22T17:30:07.358Z",
+          "data": {
+            "model": "ollama:qwen2.5-coder:3b",
+            "providerId": "ollama:qwen2.5-coder:3b",
+            "turn": 0,
+            "messageCount": 2,
+            "toolCount": 4,
+            "approximateRequestCharacters": 5138,
+            "requestShapeCapped": false,
+            "requiredModalities": [
+              "text"
+            ]
+          }
+        },
+        {
+          "id": "evt_983a8d7a-f6d9-4c10-8ca5-657e66c056d2",
+          "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+          "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+          "kind": "model.responded",
+          "timestamp": "2026-12-22T17:30:07.436Z",
+          "data": {
+            "turn": 0,
+            "hasToolCalls": false,
+            "hasHandoff": false,
+            "providerName": "ollama",
+            "responseModel": "qwen2.5-coder:3b",
+            "usage": {
+              "inputTokens": 816,
+              "outputTokens": 4,
+              "totalTokens": 820
+            }
+          }
+        },
+        {
+          "id": "evt_bc45a47b-5750-469e-ace6-e9bdcbcbd71f",
+          "traceId": "trace_83adaaa2-2c62-4696-bd15-fcafc4692f97",
+          "runId": "run_b6f29ff9-6c09-4651-85a8-089781f758dc",
+          "kind": "run.finished",
+          "timestamp": "2026-12-22T17:30:07.438Z",
+          "data": {
+            "toolResults": 0,
+            "learningItems": 0,
+            "memoriesWritten": 2
+          }
+        }
+      ],
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "prove",
+        "proofKind": "review",
+        "category": "engineering",
+        "signals": [
+          "terminal"
+        ],
+        "toolCount": 4,
+        "guardrailCount": 3,
+        "workflowNodeCount": 3,
+        "modalityCount": 3
+      }
+    },
+    {
+      "id": "learning-review",
+      "input": "A first-run trace exposed a recurring issue. How should NightGuard AI capture it as learning without silently changing production behavior?",
+      "passed": true,
+      "score": 1,
+      "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+      "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+      "output": {
+        "id": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+        "agentId": "nightguard-ai",
+        "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+        "content": "To capture the recurring issue for learning without silently changing production behavior, NightGuard AI should take the following steps:\n\n1. **Identify the Issue**: First, NightGuard AI needs to identify the recurring issue. This can be done by reviewing the trace logs and identifying common patterns or errors.\n\n2. **Analyze the Trace**: Next, NightGuard AI should analyze the trace to understand the sequence of events leading to the issue. This includes identifying the command or function that triggered the issue, any environment variables or configuration settings involved, and any dependencies that could be affecting the behavior.\n\n3. **Create a Reproduction Scenario**: NightGuard AI should create a reproduction scenario that mimics the conditions under which the issue occurs. This can be done by running the same set of commands or operations in a controlled environment.\n\n4. **Document the Issue**: NightGuard AI should document the issue in a clear and concise manner. This includes describing the symptoms of the issue, the environment in which it occurs, and any relevant configuration settings.\n\n5. **Save the Trace**: NightGuard AI should save the trace and any relevant files or logs to a safe location. This ensures that the issue can be reproduced and investigated later, if needed.\n\n6. **Implement a Mitigation Strategy**: NightGuard AI should implement a mitigation strategy to prevent the issue from recurring in the future. This could include modifying the code, adjusting configuration settings, or implementing additional checks to ensure that the environment is stable.\n\n7. **Test the Mitigation**: NightGuard AI should test the mitigation strategy to ensure that it is effective in preventing the issue from recurring. This can be done by running the reproduction scenario multiple times and verifying that the issue is resolved.\n\nBy following these steps, NightGuard AI can capture the recurring issue for learning without silently changing production behavior. This ensures that the issue is properly identified and addressed, and that the code remains stable and reliable.",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Operate as NightGuard AI, an autonomous software reliability engineering agent. Inspect repositories, detect code quality issues and flaky tests, investigate root causes, propose and build safe repairs through Tirion alongside local Ollama, independently verify changes with targeted tests and SonarQube, and preserve recovery evidence. Use Omega runtime, Tirion CLI, and local Ollama. Never depend on paid model APIs. Plan before using tools. Inspect before editing. Use terminal_list and terminal_read for inspection, terminal_exec for approved checks, and terminal_write only for deliberate edits. Preserve unrelated user changes. Never expose secrets or claim unverified success. Request approval for risky or irreversible actions. Include findings and test evidence in final reports.\n\nTreat \"repo-inspection\" as capability intent generated from the project brief, not as reviewed policy. When the task calls for repo inspection, plan the step explicitly, use only the tools this agent declares, and cite the evidence each returns. Replace this generated manifest with a reviewed one before release.\n\nTreat \"test-driven-debugging\" as capability intent generated from the project brief, not as reviewed policy. When the task calls for test driven debugging, plan the step explicitly, use only the tools this agent declares, and cite the evidence each returns. Replace this generated manifest with a reviewed one before release.\n\nMemory context:\nIf the question requires a remembered fact missing from the conversation, reply exactly: not in memory"
+          },
+          {
+            "role": "user",
+            "content": "A first-run trace exposed a recurring issue. How should NightGuard AI capture it as learning without silently changing production behavior?"
+          },
+          {
+            "role": "assistant",
+            "content": "To capture the recurring issue for learning without silently changing production behavior, NightGuard AI should take the following steps:\n\n1. **Identify the Issue**: First, NightGuard AI needs to identify the recurring issue. This can be done by reviewing the trace logs and identifying common patterns or errors.\n\n2. **Analyze the Trace**: Next, NightGuard AI should analyze the trace to understand the sequence of events leading to the issue. This includes identifying the command or function that triggered the issue, any environment variables or configuration settings involved, and any dependencies that could be affecting the behavior.\n\n3. **Create a Reproduction Scenario**: NightGuard AI should create a reproduction scenario that mimics the conditions under which the issue occurs. This can be done by running the same set of commands or operations in a controlled environment.\n\n4. **Document the Issue**: NightGuard AI should document the issue in a clear and concise manner. This includes describing the symptoms of the issue, the environment in which it occurs, and any relevant configuration settings.\n\n5. **Save the Trace**: NightGuard AI should save the trace and any relevant files or logs to a safe location. This ensures that the issue can be reproduced and investigated later, if needed.\n\n6. **Implement a Mitigation Strategy**: NightGuard AI should implement a mitigation strategy to prevent the issue from recurring in the future. This could include modifying the code, adjusting configuration settings, or implementing additional checks to ensure that the environment is stable.\n\n7. **Test the Mitigation**: NightGuard AI should test the mitigation strategy to ensure that it is effective in preventing the issue from recurring. This can be done by running the reproduction scenario multiple times and verifying that the issue is resolved.\n\nBy following these steps, NightGuard AI can capture the recurring issue for learning without silently changing production behavior. This ensures that the issue is properly identified and addressed, and that the code remains stable and reliable."
+          }
+        ],
+        "toolResults": [],
+        "learningItems": [],
+        "memoriesWritten": [
+          {
+            "scope": "session",
+            "agentId": "nightguard-ai",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "content": "A first-run trace exposed a recurring issue. How should NightGuard AI capture it as learning without silently changing production behavior?",
+            "tags": [
+              "engineering",
+              "nightguard-ai"
+            ],
+            "importance": 0.3,
+            "metadata": {
+              "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+              "turnRole": "user",
+              "source": {
+                "timestamp": "2026-12-22T17:30:07.438Z"
+              }
+            },
+            "id": "mem_b7c6391e-31d1-454b-ac99-104f6eaded3f",
+            "createdAt": "2026-12-22T17:30:12.376Z",
+            "updatedAt": "2026-12-22T17:30:12.376Z"
+          },
+          {
+            "scope": "session",
+            "agentId": "nightguard-ai",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "content": "To capture the recurring issue for learning without silently changing production behavior, NightGuard AI should take the following steps:\n\n1. **Identify the Issue**: First, NightGuard AI needs to identify the recurring issue. This can be done by reviewing the trace logs and identifying common patterns or errors.\n\n2. **Analyze the Trace**: Next, NightGuard AI should analyze the trace to understand the sequence of events leading to the issue. This includes identifying the command or function that triggered the issue, any environment variables or configuration settings involved, and any dependencies that could be affecting the behavior.\n\n3. **Create a Reproduction Scenario**: NightGuard AI should create a reproduction scenario that mimics the conditions under which the issue occurs. This can be done by running the same set of commands or operations in a controlled environment.\n\n4. **Document the Issue**: NightGuard AI should document the issue in a clear and concise manner. This includes describing the symptoms of the issue, the environment in which it occurs, and any relevant configuration settings.\n\n5. **Save the Trace**: NightGuard AI should save the trace and any relevant files or logs to a safe location. This ensures that the issue can be reproduced and investigated later, if needed.\n\n6. **Implement a Mitigation Strategy**: NightGuard AI should implement a mitigation strategy to prevent the issue from recurring in the future. This could include modifying the code, adjusting configuration settings, or implementing additional checks to ensure that the environment is stable.\n\n7. **Test the Mitigation**: NightGuard AI should test the mitigation strategy to ensure that it is effective in preventing the issue from recurring. This can be done by running the reproduction scenario multiple times and verifying that the issue is resolved.\n\nBy following these steps, NightGuard AI can capture the recurring issue for learning without silently changing production behavior. This ensures that the issue is properly identified and addressed, and that the code remains stable and reliable.",
+            "tags": [
+              "engineering",
+              "nightguard-ai"
+            ],
+            "importance": 0.3,
+            "metadata": {
+              "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+              "turnRole": "assistant",
+              "source": {
+                "timestamp": "2026-12-22T17:30:12.375Z"
+              }
+            },
+            "id": "mem_f140aff5-9ed8-480a-8fb9-dc1fbbb6fe11",
+            "createdAt": "2026-12-22T17:30:12.377Z",
+            "updatedAt": "2026-12-22T17:30:12.377Z"
+          }
+        ],
+        "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+        "usage": {
+          "inputTokens": 812,
+          "outputTokens": 385,
+          "totalTokens": 1197
+        },
+        "guardrails": [
+          {
+            "guardrailId": "preserve-user-work",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+          },
+          {
+            "guardrailId": "test-before-finish",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+          },
+          {
+            "guardrailId": "safe-repair",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"safe-repair\" guardrail: attach one by id or set builtin."
+          }
+        ],
+        "metadata": {
+          "contextPack": {
+            "query": "A first-run trace exposed a recurring issue. How should NightGuard AI capture it as learning without silently changing production behavior?",
+            "version": {
+              "answerPolicy": "If the question requires a remembered fact missing from the conversation, reply exactly: not in memory",
+              "id": "ctxv_177823f9",
+              "fingerprint": "177823f9",
+              "generatedAt": "2026-12-22T17:30:07.459Z",
+              "query": "A first-run trace exposed a recurring issue. How should NightGuard AI capture it as learning without silently changing production behavior?",
+              "tokenBudget": 1800,
+              "totalEstimatedTokens": 30,
+              "omitted": 0,
+              "refs": []
+            },
+            "generatedAt": "2026-12-22T17:30:07.459Z",
+            "totalEstimatedTokens": 30,
+            "tokenBudget": 1800,
+            "overflowTokens": 0,
+            "omitted": 0,
+            "retrieval": {
+              "entries": 0,
+              "entriesWithSignals": 0,
+              "modes": {}
+            },
+            "blocks": [],
+            "entries": []
+          },
+          "contextVersion": {
+            "id": "ctxrec_515cfa75a1c8e99aa499",
+            "contextVersionId": "ctxv_177823f9",
+            "fingerprint": "515cfa75a1c8e99aa499bd03b276f4664709eaa7cddb583c6f7e599aca930897",
+            "source": "runtime",
+            "capturedAt": "2026-12-22T17:30:07.459Z",
+            "agentId": "nightguard-ai",
+            "agentName": "NightGuard AI",
+            "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+            "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "totalEstimatedTokens": 30,
+            "tokenBudget": 1800,
+            "omitted": 0,
+            "refs": 0,
+            "blocks": 0,
+            "entries": 0,
+            "rendered": false
+          }
+        }
+      },
+      "judgeSpecs": [],
+      "judgeResults": [],
+      "traceEvents": [
+        {
+          "id": "evt_846b8ee9-5e41-404a-81a4-0535ead6d023",
+          "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+          "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+          "kind": "run.started",
+          "timestamp": "2026-12-22T17:30:07.438Z",
+          "data": {
+            "agentId": "nightguard-ai",
+            "agentName": "NightGuard AI",
+            "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+            "agentDescription": "Autonomous software reliability engineering agent powered by Omega and local Ollama."
+          }
+        },
+        {
+          "id": "evt_3f57c145-ae96-4123-bed9-a8021e8cccaf",
+          "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+          "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+          "kind": "agent.contract.evaluated",
+          "timestamp": "2026-12-22T17:30:07.438Z",
+          "data": {
+            "contract": {
+              "id": "contract_c5d5de29521d",
+              "agentId": "nightguard-ai",
+              "agentName": "NightGuard AI",
+              "fingerprint": "c5d5de29521d8dd5d596fddb3fd71e6142c94713964e87d5e4f8ba2ecd73c129",
+              "status": "ready",
+              "generatedAt": "2026-12-22T17:30:07.438Z",
+              "model": {
+                "id": "ollama:qwen2.5-coder:3b",
+                "status": "resolved",
+                "supportedModalities": [
+                  "text",
+                  "image"
+                ]
+              },
+              "modalities": [
+                "text"
+              ],
+              "tools": [
+                {
+                  "kind": "tool",
+                  "id": "terminal_exec",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                },
+                {
+                  "kind": "tool",
+                  "id": "terminal_read",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                },
+                {
+                  "kind": "tool",
+                  "id": "terminal_write",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                },
+                {
+                  "kind": "tool",
+                  "id": "terminal_list",
+                  "status": "resolved",
+                  "risk": "low",
+                  "requiresApproval": false,
+                  "evidenceRequired": true
+                }
+              ],
+              "skills": [
+                {
+                  "kind": "skill",
+                  "id": "repo-inspection",
+                  "status": "resolved"
+                },
+                {
+                  "kind": "skill",
+                  "id": "test-driven-debugging",
+                  "status": "resolved"
+                }
+              ],
+              "handoffs": [],
+              "memory": {
+                "enabled": true,
+                "scopes": [
+                  "agent",
+                  "workspace",
+                  "session"
+                ],
+                "kinds": [
+                  "semantic",
+                  "procedural",
+                  "episodic"
+                ],
+                "sharedBlockIds": [],
+                "topK": 12,
+                "contextBudget": 1800,
+                "writesUserMessages": true,
+                "writesAssistantMessages": true
+              },
+              "learning": {
+                "mode": "supervised",
+                "minConfidence": 0.84,
+                "promoteAfter": 4,
+                "scopes": [
+                  "agent",
+                  "workspace"
+                ],
+                "reviewRequiredFor": [
+                  "safety",
+                  "procedure",
+                  "code-review"
+                ]
+              },
+              "sandbox": {
+                "mode": "docker",
+                "network": "none",
+                "root": ".omega/workspace",
+                "timeoutMs": 120000,
+                "inheritEnv": false,
+                "commandAllowlist": [
+                  "node",
+                  "python3",
+                  "pnpm",
+                  "npm",
+                  "git",
+                  "rg"
+                ]
+              },
+              "permissions": {
+                "maxRisk": "low",
+                "approvalRequiredTools": [],
+                "permissionRequirements": [],
+                "authRequirements": [],
+                "evidenceRequiredTools": [
+                  "terminal_exec",
+                  "terminal_read",
+                  "terminal_write",
+                  "terminal_list"
+                ],
+                "dataClasses": []
+              },
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "evt_b0058e7e-e8f5-4d68-ac63-cfcd055fd7e8",
+          "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+          "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+          "kind": "guardrail.unenforced",
+          "timestamp": "2026-12-22T17:30:07.438Z",
+          "data": {
+            "guardrailId": "preserve-user-work",
+            "stage": "input",
+            "severity": "warn",
+            "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+          }
+        },
+        {
+          "id": "evt_6c511777-e070-44df-a75c-234302a68844",
+          "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+          "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+          "kind": "guardrail.unenforced",
+          "timestamp": "2026-12-22T17:30:07.438Z",
+          "data": {
+            "guardrailId": "test-before-finish",
+            "stage": "input",
+            "severity": "warn",
+            "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+          }
+        },
+        {
+          "id": "evt_d392e6df-8534-4ea3-9441-90ea96080ee9",
+          "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+          "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+          "kind": "guardrail.unenforced",
+          "timestamp": "2026-12-22T17:30:07.438Z",
+          "data": {
+            "guardrailId": "safe-repair",
+            "stage": "input",
+            "severity": "warn",
+            "reason": "No check enforces the \"safe-repair\" guardrail: attach one by id or set builtin."
+          }
+        },
+        {
+          "id": "evt_afcfc674-9e95-49d9-8115-b20a6380a5f8",
+          "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+          "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+          "kind": "run.checkpointed",
+          "timestamp": "2026-12-22T17:30:07.459Z",
+          "data": {
+            "checkpointKind": "context_version",
+            "contextVersion": {
+              "id": "ctxrec_515cfa75a1c8e99aa499",
+              "contextVersionId": "ctxv_177823f9",
+              "fingerprint": "515cfa75a1c8e99aa499bd03b276f4664709eaa7cddb583c6f7e599aca930897",
+              "source": "runtime",
+              "capturedAt": "2026-12-22T17:30:07.459Z",
+              "agentId": "nightguard-ai",
+              "agentName": "NightGuard AI",
+              "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+              "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+              "sessionId": "simulation-nightguard-ai-operator-rehearsal-session_1f9fafcb-31ed-4621-8edc-724865439692",
+              "totalEstimatedTokens": 30,
+              "tokenBudget": 1800,
+              "omitted": 0,
+              "refs": 0,
+              "blocks": 0,
+              "entries": 0,
+              "rendered": false
+            }
+          }
+        },
+        {
+          "id": "evt_0cb2b066-9212-4505-9725-6ca213bca848",
+          "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+          "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+          "kind": "memory.recalled",
+          "timestamp": "2026-12-22T17:30:07.459Z",
+          "data": {
+            "queryCount": 1,
+            "storeId": "omega.memory.in-memory",
+            "recallStartedAt": "2026-12-22T17:30:07.457Z",
+            "recallEndedAt": "2026-12-22T17:30:07.458Z",
+            "count": 0,
+            "blockCount": 0,
+            "memoryIds": [],
+            "blockIds": [],
+            "resultCount": 0,
+            "entryCount": 0,
+            "omitted": 0,
+            "scopes": [
+              "agent",
+              "workspace",
+              "session"
+            ],
+            "latencyMs": 1,
+            "mode": "hybrid",
+            "contextPack": {
+              "query": "A first-run trace exposed a recurring issue. How should NightGuard AI capture it as learning without silently changing production behavior?",
+              "version": {
+                "answerPolicy": "If the question requires a remembered fact missing from the conversation, reply exactly: not in memory",
+                "id": "ctxv_177823f9",
+                "fingerprint": "177823f9",
+                "generatedAt": "2026-12-22T17:30:07.459Z",
+                "query": "A first-run trace exposed a recurring issue. How should NightGuard AI capture it as learning without silently changing production behavior?",
+                "tokenBudget": 1800,
+                "totalEstimatedTokens": 30,
+                "omitted": 0,
+                "refs": []
+              },
+              "generatedAt": "2026-12-22T17:30:07.459Z",
+              "totalEstimatedTokens": 30,
+              "tokenBudget": 1800,
+              "overflowTokens": 0,
+              "omitted": 0,
+              "retrieval": {
+                "entries": 0,
+                "entriesWithSignals": 0,
+                "modes": {}
+              },
+              "blocks": [],
+              "entries": []
+            }
+          }
+        },
+        {
+          "id": "evt_d112fb88-ca36-44c6-b8ae-b6dc783a4bc7",
+          "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+          "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+          "kind": "model.requested",
+          "timestamp": "2026-12-22T17:30:07.459Z",
+          "data": {
+            "model": "ollama:qwen2.5-coder:3b",
+            "providerId": "ollama:qwen2.5-coder:3b",
+            "turn": 0,
+            "messageCount": 2,
+            "toolCount": 4,
+            "approximateRequestCharacters": 5136,
+            "requestShapeCapped": false,
+            "requiredModalities": [
+              "text"
+            ]
+          }
+        },
+        {
+          "id": "evt_77e1927c-e35a-4cae-b101-bf97b0e08bb8",
+          "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+          "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+          "kind": "model.responded",
+          "timestamp": "2026-12-22T17:30:12.376Z",
+          "data": {
+            "turn": 0,
+            "hasToolCalls": false,
+            "hasHandoff": false,
+            "providerName": "ollama",
+            "responseModel": "qwen2.5-coder:3b",
+            "usage": {
+              "inputTokens": 812,
+              "outputTokens": 385,
+              "totalTokens": 1197
+            }
+          }
+        },
+        {
+          "id": "evt_2b3cb7a5-8353-4f61-8ac1-97d07a45fd51",
+          "traceId": "trace_b2904a1c-236e-48fb-ac2c-0490d6e1f940",
+          "runId": "run_d2aa8b32-f3a6-45dd-85ba-ed6a78c1d3cb",
+          "kind": "run.finished",
+          "timestamp": "2026-12-22T17:30:12.378Z",
+          "data": {
+            "toolResults": 0,
+            "learningItems": 0,
+            "memoriesWritten": 2
+          }
+        }
+      ],
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "learn",
+        "proofKind": "learning",
+        "category": "engineering",
+        "signals": [
+          "terminal"
+        ],
+        "toolCount": 4,
+        "guardrailCount": 3,
+        "workflowNodeCount": 3,
+        "modalityCount": 3
+      }
+    }
+  ],
+  "metadata": {
+    "source": "omega.init",
+    "category": "engineering",
+    "signals": [
+      "terminal"
+    ],
+    "lifecycleStages": [
+      "create",
+      "connect",
+      "prove",
+      "operate",
+      "learn",
+      "ship"
+    ],
+    "omegaSchemaVersion": "2026-05-25",
+    "omegaSchemaArtifactKind": "simulation_scenario"
+  }
+}

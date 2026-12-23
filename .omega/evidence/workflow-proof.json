@@ -1,0 +1,1864 @@
+{
+  "id": "workflow_run_35f588dd-61b4-40a2-9278-3089b2575069",
+  "workflowId": "nightguard-ai-workflow",
+  "traceId": "trace_9a4a4331-d1e1-4955-a22d-8cc9fb511603",
+  "status": "succeeded",
+  "startedAt": "2026-12-22T17:29:32.047Z",
+  "endedAt": "2026-12-22T17:29:34.073Z",
+  "supersteps": 3,
+  "output": {
+    "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+    "agentId": "nightguard-ai",
+    "sessionId": "nightguard-workflow-proof-1797960572043",
+    "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+    "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+    "toolResults": [
+      {
+        "id": "recovered-1797960572987",
+        "name": "terminal_list",
+        "ok": true,
+        "content": {
+          "tool": "terminal_list",
+          "status": "ok",
+          "path": ".",
+          "cwd": "D:\\NightGuard AI",
+          "entries": [
+            ".agents",
+            ".env.example",
+            ".gitignore",
+            ".nightguard",
+            ".npm-cache",
+            ".npm-global",
+            ".omega",
+            ".tirion",
+            "AGENTS.md",
+            "README.md",
+            "manual-runner.ts",
+            "nightguard-report-generated.md",
+            "nightguard-report.md",
+            "node_modules",
+            "omega.agent.json",
+            "omega.blueprint.json",
+            "omega.capabilities.json",
+            "omega.eval.json",
+            "omega.simulation.json",
+            "omega.workflow.json",
+            "package-lock.json",
+            "package.json",
+            "quickstart.ts",
+            "scripts",
+            "skills.ts",
+            "src",
+            "test-omega-integration.ts",
+            "tests",
+            "tools.ts",
+            "tsconfig.json"
+          ],
+          "count": 30,
+          "evidence": {
+            "source": "nightguard-ai",
+            "checkedAt": "2026-12-22T17:29:32.997Z"
+          }
+        },
+        "metadata": {
+          "durationMs": 1,
+          "annotations": {
+            "title": "Terminal List",
+            "readOnly": true,
+            "destructive": false,
+            "idempotent": true,
+            "risk": "low",
+            "approval": {
+              "mode": "never",
+              "reason": "Implemented local directory lister."
+            },
+            "evidence": {
+              "required": true,
+              "kinds": [
+                "argument_keys",
+                "content_preview"
+              ],
+              "maxPreviewChars": 1200
+            },
+            "provenance": {
+              "kind": "local",
+              "source": "nightguard-ai"
+            }
+          }
+        }
+      }
+    ],
+    "learningItems": 0,
+    "memoriesWritten": 2,
+    "guardrails": [
+      {
+        "guardrailId": "preserve-user-work",
+        "stage": "input",
+        "severity": "warn",
+        "action": "unenforced",
+        "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+      },
+      {
+        "guardrailId": "test-before-finish",
+        "stage": "input",
+        "severity": "warn",
+        "action": "unenforced",
+        "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "nodeId": "input",
+      "kind": "input",
+      "status": "succeeded",
+      "superstep": 0,
+      "startedAt": "2026-12-22T17:29:32.048Z",
+      "endedAt": "2026-12-22T17:29:32.050Z",
+      "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+      "output": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries."
+    },
+    {
+      "nodeId": "agent",
+      "kind": "agent",
+      "status": "succeeded",
+      "superstep": 1,
+      "startedAt": "2026-12-22T17:29:32.060Z",
+      "endedAt": "2026-12-22T17:29:34.068Z",
+      "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+      "output": {
+        "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+        "agentId": "nightguard-ai",
+        "sessionId": "nightguard-workflow-proof-1797960572043",
+        "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+        "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+        "toolResults": [
+          {
+            "id": "recovered-1797960572987",
+            "name": "terminal_list",
+            "ok": true,
+            "content": {
+              "tool": "terminal_list",
+              "status": "ok",
+              "path": ".",
+              "cwd": "D:\\NightGuard AI",
+              "entries": [
+                ".agents",
+                ".env.example",
+                ".gitignore",
+                ".nightguard",
+                ".npm-cache",
+                ".npm-global",
+                ".omega",
+                ".tirion",
+                "AGENTS.md",
+                "README.md",
+                "manual-runner.ts",
+                "nightguard-report-generated.md",
+                "nightguard-report.md",
+                "node_modules",
+                "omega.agent.json",
+                "omega.blueprint.json",
+                "omega.capabilities.json",
+                "omega.eval.json",
+                "omega.simulation.json",
+                "omega.workflow.json",
+                "package-lock.json",
+                "package.json",
+                "quickstart.ts",
+                "scripts",
+                "skills.ts",
+                "src",
+                "test-omega-integration.ts",
+                "tests",
+                "tools.ts",
+                "tsconfig.json"
+              ],
+              "count": 30,
+              "evidence": {
+                "source": "nightguard-ai",
+                "checkedAt": "2026-12-22T17:29:32.997Z"
+              }
+            },
+            "metadata": {
+              "durationMs": 1,
+              "annotations": {
+                "title": "Terminal List",
+                "readOnly": true,
+                "destructive": false,
+                "idempotent": true,
+                "risk": "low",
+                "approval": {
+                  "mode": "never",
+                  "reason": "Implemented local directory lister."
+                },
+                "evidence": {
+                  "required": true,
+                  "kinds": [
+                    "argument_keys",
+                    "content_preview"
+                  ],
+                  "maxPreviewChars": 1200
+                },
+                "provenance": {
+                  "kind": "local",
+                  "source": "nightguard-ai"
+                }
+              }
+            }
+          }
+        ],
+        "learningItems": 0,
+        "memoriesWritten": 2,
+        "guardrails": [
+          {
+            "guardrailId": "preserve-user-work",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+          },
+          {
+            "guardrailId": "test-before-finish",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+          }
+        ]
+      },
+      "runtimeRunId": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+      "runtimeTraceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28"
+    },
+    {
+      "nodeId": "final",
+      "kind": "output",
+      "status": "succeeded",
+      "superstep": 2,
+      "startedAt": "2026-12-22T17:29:34.073Z",
+      "endedAt": "2026-12-22T17:29:34.073Z",
+      "input": {
+        "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+        "agentId": "nightguard-ai",
+        "sessionId": "nightguard-workflow-proof-1797960572043",
+        "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+        "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+        "toolResults": [
+          {
+            "id": "recovered-1797960572987",
+            "name": "terminal_list",
+            "ok": true,
+            "content": {
+              "tool": "terminal_list",
+              "status": "ok",
+              "path": ".",
+              "cwd": "D:\\NightGuard AI",
+              "entries": [
+                ".agents",
+                ".env.example",
+                ".gitignore",
+                ".nightguard",
+                ".npm-cache",
+                ".npm-global",
+                ".omega",
+                ".tirion",
+                "AGENTS.md",
+                "README.md",
+                "manual-runner.ts",
+                "nightguard-report-generated.md",
+                "nightguard-report.md",
+                "node_modules",
+                "omega.agent.json",
+                "omega.blueprint.json",
+                "omega.capabilities.json",
+                "omega.eval.json",
+                "omega.simulation.json",
+                "omega.workflow.json",
+                "package-lock.json",
+                "package.json",
+                "quickstart.ts",
+                "scripts",
+                "skills.ts",
+                "src",
+                "test-omega-integration.ts",
+                "tests",
+                "tools.ts",
+                "tsconfig.json"
+              ],
+              "count": 30,
+              "evidence": {
+                "source": "nightguard-ai",
+                "checkedAt": "2026-12-22T17:29:32.997Z"
+              }
+            },
+            "metadata": {
+              "durationMs": 1,
+              "annotations": {
+                "title": "Terminal List",
+                "readOnly": true,
+                "destructive": false,
+                "idempotent": true,
+                "risk": "low",
+                "approval": {
+                  "mode": "never",
+                  "reason": "Implemented local directory lister."
+                },
+                "evidence": {
+                  "required": true,
+                  "kinds": [
+                    "argument_keys",
+                    "content_preview"
+                  ],
+                  "maxPreviewChars": 1200
+                },
+                "provenance": {
+                  "kind": "local",
+                  "source": "nightguard-ai"
+                }
+              }
+            }
+          }
+        ],
+        "learningItems": 0,
+        "memoriesWritten": 2,
+        "guardrails": [
+          {
+            "guardrailId": "preserve-user-work",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+          },
+          {
+            "guardrailId": "test-before-finish",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+          }
+        ]
+      },
+      "output": {
+        "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+        "agentId": "nightguard-ai",
+        "sessionId": "nightguard-workflow-proof-1797960572043",
+        "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+        "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+        "toolResults": [
+          {
+            "id": "recovered-1797960572987",
+            "name": "terminal_list",
+            "ok": true,
+            "content": {
+              "tool": "terminal_list",
+              "status": "ok",
+              "path": ".",
+              "cwd": "D:\\NightGuard AI",
+              "entries": [
+                ".agents",
+                ".env.example",
+                ".gitignore",
+                ".nightguard",
+                ".npm-cache",
+                ".npm-global",
+                ".omega",
+                ".tirion",
+                "AGENTS.md",
+                "README.md",
+                "manual-runner.ts",
+                "nightguard-report-generated.md",
+                "nightguard-report.md",
+                "node_modules",
+                "omega.agent.json",
+                "omega.blueprint.json",
+                "omega.capabilities.json",
+                "omega.eval.json",
+                "omega.simulation.json",
+                "omega.workflow.json",
+                "package-lock.json",
+                "package.json",
+                "quickstart.ts",
+                "scripts",
+                "skills.ts",
+                "src",
+                "test-omega-integration.ts",
+                "tests",
+                "tools.ts",
+                "tsconfig.json"
+              ],
+              "count": 30,
+              "evidence": {
+                "source": "nightguard-ai",
+                "checkedAt": "2026-12-22T17:29:32.997Z"
+              }
+            },
+            "metadata": {
+              "durationMs": 1,
+              "annotations": {
+                "title": "Terminal List",
+                "readOnly": true,
+                "destructive": false,
+                "idempotent": true,
+                "risk": "low",
+                "approval": {
+                  "mode": "never",
+                  "reason": "Implemented local directory lister."
+                },
+                "evidence": {
+                  "required": true,
+                  "kinds": [
+                    "argument_keys",
+                    "content_preview"
+                  ],
+                  "maxPreviewChars": 1200
+                },
+                "provenance": {
+                  "kind": "local",
+                  "source": "nightguard-ai"
+                }
+              }
+            }
+          }
+        ],
+        "learningItems": 0,
+        "memoriesWritten": 2,
+        "guardrails": [
+          {
+            "guardrailId": "preserve-user-work",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+          },
+          {
+            "guardrailId": "test-before-finish",
+            "stage": "input",
+            "severity": "warn",
+            "action": "unenforced",
+            "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+          }
+        ]
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "workflow_checkpoint_b8fe1309-8c53-4ac1-8ce7-d7d3bbee6421",
+      "phase": "after_superstep",
+      "superstep": 0,
+      "createdAt": "2026-12-22T17:29:32.060Z",
+      "completedNodeIds": [
+        "input"
+      ],
+      "scheduledNodeIds": [
+        "input"
+      ],
+      "matchedEdgeIds": [
+        "input-agent"
+      ],
+      "nextNodeIds": [
+        "agent"
+      ],
+      "state": {
+        "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+        "nodes": {
+          "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries."
+        },
+        "steps": [
+          {
+            "nodeId": "input",
+            "kind": "input",
+            "status": "succeeded",
+            "superstep": 0,
+            "startedAt": "2026-12-22T17:29:32.048Z",
+            "endedAt": "2026-12-22T17:29:32.050Z",
+            "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+            "output": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries."
+          }
+        ]
+      },
+      "graphFingerprint": "43a9a7583606d1b4b40a2fbeb9fe0ddaa32bb40bc8e4dfd3ac2f9b84face0d31"
+    },
+    {
+      "id": "workflow_checkpoint_da703116-e12d-4b29-85a4-ce371413f811",
+      "phase": "after_superstep",
+      "superstep": 1,
+      "createdAt": "2026-12-22T17:29:34.073Z",
+      "completedNodeIds": [
+        "input",
+        "agent"
+      ],
+      "scheduledNodeIds": [
+        "input",
+        "agent"
+      ],
+      "matchedEdgeIds": [
+        "input-agent",
+        "agent-final"
+      ],
+      "nextNodeIds": [
+        "final"
+      ],
+      "state": {
+        "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+        "nodes": {
+          "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+          "agent": {
+            "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+            "agentId": "nightguard-ai",
+            "sessionId": "nightguard-workflow-proof-1797960572043",
+            "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+            "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+            "toolResults": [
+              {
+                "id": "recovered-1797960572987",
+                "name": "terminal_list",
+                "ok": true,
+                "content": {
+                  "tool": "terminal_list",
+                  "status": "ok",
+                  "path": ".",
+                  "cwd": "D:\\NightGuard AI",
+                  "entries": [
+                    ".agents",
+                    ".env.example",
+                    ".gitignore",
+                    ".nightguard",
+                    ".npm-cache",
+                    ".npm-global",
+                    ".omega",
+                    ".tirion",
+                    "AGENTS.md",
+                    "README.md",
+                    "manual-runner.ts",
+                    "nightguard-report-generated.md",
+                    "nightguard-report.md",
+                    "node_modules",
+                    "omega.agent.json",
+                    "omega.blueprint.json",
+                    "omega.capabilities.json",
+                    "omega.eval.json",
+                    "omega.simulation.json",
+                    "omega.workflow.json",
+                    "package-lock.json",
+                    "package.json",
+                    "quickstart.ts",
+                    "scripts",
+                    "skills.ts",
+                    "src",
+                    "test-omega-integration.ts",
+                    "tests",
+                    "tools.ts",
+                    "tsconfig.json"
+                  ],
+                  "count": 30,
+                  "evidence": {
+                    "source": "nightguard-ai",
+                    "checkedAt": "2026-12-22T17:29:32.997Z"
+                  }
+                },
+                "metadata": {
+                  "durationMs": 1,
+                  "annotations": {
+                    "title": "Terminal List",
+                    "readOnly": true,
+                    "destructive": false,
+                    "idempotent": true,
+                    "risk": "low",
+                    "approval": {
+                      "mode": "never",
+                      "reason": "Implemented local directory lister."
+                    },
+                    "evidence": {
+                      "required": true,
+                      "kinds": [
+                        "argument_keys",
+                        "content_preview"
+                      ],
+                      "maxPreviewChars": 1200
+                    },
+                    "provenance": {
+                      "kind": "local",
+                      "source": "nightguard-ai"
+                    }
+                  }
+                }
+              }
+            ],
+            "learningItems": 0,
+            "memoriesWritten": 2,
+            "guardrails": [
+              {
+                "guardrailId": "preserve-user-work",
+                "stage": "input",
+                "severity": "warn",
+                "action": "unenforced",
+                "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+              },
+              {
+                "guardrailId": "test-before-finish",
+                "stage": "input",
+                "severity": "warn",
+                "action": "unenforced",
+                "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+              }
+            ]
+          }
+        },
+        "steps": [
+          {
+            "nodeId": "input",
+            "kind": "input",
+            "status": "succeeded",
+            "superstep": 0,
+            "startedAt": "2026-12-22T17:29:32.048Z",
+            "endedAt": "2026-12-22T17:29:32.050Z",
+            "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+            "output": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries."
+          },
+          {
+            "nodeId": "agent",
+            "kind": "agent",
+            "status": "succeeded",
+            "superstep": 1,
+            "startedAt": "2026-12-22T17:29:32.060Z",
+            "endedAt": "2026-12-22T17:29:34.068Z",
+            "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+            "output": {
+              "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+              "agentId": "nightguard-ai",
+              "sessionId": "nightguard-workflow-proof-1797960572043",
+              "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+              "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+              "toolResults": [
+                {
+                  "id": "recovered-1797960572987",
+                  "name": "terminal_list",
+                  "ok": true,
+                  "content": {
+                    "tool": "terminal_list",
+                    "status": "ok",
+                    "path": ".",
+                    "cwd": "D:\\NightGuard AI",
+                    "entries": [
+                      ".agents",
+                      ".env.example",
+                      ".gitignore",
+                      ".nightguard",
+                      ".npm-cache",
+                      ".npm-global",
+                      ".omega",
+                      ".tirion",
+                      "AGENTS.md",
+                      "README.md",
+                      "manual-runner.ts",
+                      "nightguard-report-generated.md",
+                      "nightguard-report.md",
+                      "node_modules",
+                      "omega.agent.json",
+                      "omega.blueprint.json",
+                      "omega.capabilities.json",
+                      "omega.eval.json",
+                      "omega.simulation.json",
+                      "omega.workflow.json",
+                      "package-lock.json",
+                      "package.json",
+                      "quickstart.ts",
+                      "scripts",
+                      "skills.ts",
+                      "src",
+                      "test-omega-integration.ts",
+                      "tests",
+                      "tools.ts",
+                      "tsconfig.json"
+                    ],
+                    "count": 30,
+                    "evidence": {
+                      "source": "nightguard-ai",
+                      "checkedAt": "2026-12-22T17:29:32.997Z"
+                    }
+                  },
+                  "metadata": {
+                    "durationMs": 1,
+                    "annotations": {
+                      "title": "Terminal List",
+                      "readOnly": true,
+                      "destructive": false,
+                      "idempotent": true,
+                      "risk": "low",
+                      "approval": {
+                        "mode": "never",
+                        "reason": "Implemented local directory lister."
+                      },
+                      "evidence": {
+                        "required": true,
+                        "kinds": [
+                          "argument_keys",
+                          "content_preview"
+                        ],
+                        "maxPreviewChars": 1200
+                      },
+                      "provenance": {
+                        "kind": "local",
+                        "source": "nightguard-ai"
+                      }
+                    }
+                  }
+                }
+              ],
+              "learningItems": 0,
+              "memoriesWritten": 2,
+              "guardrails": [
+                {
+                  "guardrailId": "preserve-user-work",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+                },
+                {
+                  "guardrailId": "test-before-finish",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+                }
+              ]
+            },
+            "runtimeRunId": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+            "runtimeTraceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28"
+          }
+        ]
+      },
+      "graphFingerprint": "43a9a7583606d1b4b40a2fbeb9fe0ddaa32bb40bc8e4dfd3ac2f9b84face0d31"
+    },
+    {
+      "id": "workflow_checkpoint_059a25c8-8878-4ab3-81dc-5e14b408db20",
+      "phase": "after_superstep",
+      "superstep": 2,
+      "createdAt": "2026-12-22T17:29:34.073Z",
+      "completedNodeIds": [
+        "input",
+        "agent",
+        "final"
+      ],
+      "scheduledNodeIds": [
+        "input",
+        "agent",
+        "final"
+      ],
+      "matchedEdgeIds": [
+        "input-agent",
+        "agent-final"
+      ],
+      "nextNodeIds": [],
+      "state": {
+        "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+        "nodes": {
+          "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+          "agent": {
+            "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+            "agentId": "nightguard-ai",
+            "sessionId": "nightguard-workflow-proof-1797960572043",
+            "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+            "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+            "toolResults": [
+              {
+                "id": "recovered-1797960572987",
+                "name": "terminal_list",
+                "ok": true,
+                "content": {
+                  "tool": "terminal_list",
+                  "status": "ok",
+                  "path": ".",
+                  "cwd": "D:\\NightGuard AI",
+                  "entries": [
+                    ".agents",
+                    ".env.example",
+                    ".gitignore",
+                    ".nightguard",
+                    ".npm-cache",
+                    ".npm-global",
+                    ".omega",
+                    ".tirion",
+                    "AGENTS.md",
+                    "README.md",
+                    "manual-runner.ts",
+                    "nightguard-report-generated.md",
+                    "nightguard-report.md",
+                    "node_modules",
+                    "omega.agent.json",
+                    "omega.blueprint.json",
+                    "omega.capabilities.json",
+                    "omega.eval.json",
+                    "omega.simulation.json",
+                    "omega.workflow.json",
+                    "package-lock.json",
+                    "package.json",
+                    "quickstart.ts",
+                    "scripts",
+                    "skills.ts",
+                    "src",
+                    "test-omega-integration.ts",
+                    "tests",
+                    "tools.ts",
+                    "tsconfig.json"
+                  ],
+                  "count": 30,
+                  "evidence": {
+                    "source": "nightguard-ai",
+                    "checkedAt": "2026-12-22T17:29:32.997Z"
+                  }
+                },
+                "metadata": {
+                  "durationMs": 1,
+                  "annotations": {
+                    "title": "Terminal List",
+                    "readOnly": true,
+                    "destructive": false,
+                    "idempotent": true,
+                    "risk": "low",
+                    "approval": {
+                      "mode": "never",
+                      "reason": "Implemented local directory lister."
+                    },
+                    "evidence": {
+                      "required": true,
+                      "kinds": [
+                        "argument_keys",
+                        "content_preview"
+                      ],
+                      "maxPreviewChars": 1200
+                    },
+                    "provenance": {
+                      "kind": "local",
+                      "source": "nightguard-ai"
+                    }
+                  }
+                }
+              }
+            ],
+            "learningItems": 0,
+            "memoriesWritten": 2,
+            "guardrails": [
+              {
+                "guardrailId": "preserve-user-work",
+                "stage": "input",
+                "severity": "warn",
+                "action": "unenforced",
+                "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+              },
+              {
+                "guardrailId": "test-before-finish",
+                "stage": "input",
+                "severity": "warn",
+                "action": "unenforced",
+                "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+              }
+            ]
+          },
+          "final": {
+            "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+            "agentId": "nightguard-ai",
+            "sessionId": "nightguard-workflow-proof-1797960572043",
+            "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+            "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+            "toolResults": [
+              {
+                "id": "recovered-1797960572987",
+                "name": "terminal_list",
+                "ok": true,
+                "content": {
+                  "tool": "terminal_list",
+                  "status": "ok",
+                  "path": ".",
+                  "cwd": "D:\\NightGuard AI",
+                  "entries": [
+                    ".agents",
+                    ".env.example",
+                    ".gitignore",
+                    ".nightguard",
+                    ".npm-cache",
+                    ".npm-global",
+                    ".omega",
+                    ".tirion",
+                    "AGENTS.md",
+                    "README.md",
+                    "manual-runner.ts",
+                    "nightguard-report-generated.md",
+                    "nightguard-report.md",
+                    "node_modules",
+                    "omega.agent.json",
+                    "omega.blueprint.json",
+                    "omega.capabilities.json",
+                    "omega.eval.json",
+                    "omega.simulation.json",
+                    "omega.workflow.json",
+                    "package-lock.json",
+                    "package.json",
+                    "quickstart.ts",
+                    "scripts",
+                    "skills.ts",
+                    "src",
+                    "test-omega-integration.ts",
+                    "tests",
+                    "tools.ts",
+                    "tsconfig.json"
+                  ],
+                  "count": 30,
+                  "evidence": {
+                    "source": "nightguard-ai",
+                    "checkedAt": "2026-12-22T17:29:32.997Z"
+                  }
+                },
+                "metadata": {
+                  "durationMs": 1,
+                  "annotations": {
+                    "title": "Terminal List",
+                    "readOnly": true,
+                    "destructive": false,
+                    "idempotent": true,
+                    "risk": "low",
+                    "approval": {
+                      "mode": "never",
+                      "reason": "Implemented local directory lister."
+                    },
+                    "evidence": {
+                      "required": true,
+                      "kinds": [
+                        "argument_keys",
+                        "content_preview"
+                      ],
+                      "maxPreviewChars": 1200
+                    },
+                    "provenance": {
+                      "kind": "local",
+                      "source": "nightguard-ai"
+                    }
+                  }
+                }
+              }
+            ],
+            "learningItems": 0,
+            "memoriesWritten": 2,
+            "guardrails": [
+              {
+                "guardrailId": "preserve-user-work",
+                "stage": "input",
+                "severity": "warn",
+                "action": "unenforced",
+                "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+              },
+              {
+                "guardrailId": "test-before-finish",
+                "stage": "input",
+                "severity": "warn",
+                "action": "unenforced",
+                "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+              }
+            ]
+          }
+        },
+        "steps": [
+          {
+            "nodeId": "input",
+            "kind": "input",
+            "status": "succeeded",
+            "superstep": 0,
+            "startedAt": "2026-12-22T17:29:32.048Z",
+            "endedAt": "2026-12-22T17:29:32.050Z",
+            "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+            "output": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries."
+          },
+          {
+            "nodeId": "agent",
+            "kind": "agent",
+            "status": "succeeded",
+            "superstep": 1,
+            "startedAt": "2026-12-22T17:29:32.060Z",
+            "endedAt": "2026-12-22T17:29:34.068Z",
+            "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+            "output": {
+              "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+              "agentId": "nightguard-ai",
+              "sessionId": "nightguard-workflow-proof-1797960572043",
+              "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+              "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+              "toolResults": [
+                {
+                  "id": "recovered-1797960572987",
+                  "name": "terminal_list",
+                  "ok": true,
+                  "content": {
+                    "tool": "terminal_list",
+                    "status": "ok",
+                    "path": ".",
+                    "cwd": "D:\\NightGuard AI",
+                    "entries": [
+                      ".agents",
+                      ".env.example",
+                      ".gitignore",
+                      ".nightguard",
+                      ".npm-cache",
+                      ".npm-global",
+                      ".omega",
+                      ".tirion",
+                      "AGENTS.md",
+                      "README.md",
+                      "manual-runner.ts",
+                      "nightguard-report-generated.md",
+                      "nightguard-report.md",
+                      "node_modules",
+                      "omega.agent.json",
+                      "omega.blueprint.json",
+                      "omega.capabilities.json",
+                      "omega.eval.json",
+                      "omega.simulation.json",
+                      "omega.workflow.json",
+                      "package-lock.json",
+                      "package.json",
+                      "quickstart.ts",
+                      "scripts",
+                      "skills.ts",
+                      "src",
+                      "test-omega-integration.ts",
+                      "tests",
+                      "tools.ts",
+                      "tsconfig.json"
+                    ],
+                    "count": 30,
+                    "evidence": {
+                      "source": "nightguard-ai",
+                      "checkedAt": "2026-12-22T17:29:32.997Z"
+                    }
+                  },
+                  "metadata": {
+                    "durationMs": 1,
+                    "annotations": {
+                      "title": "Terminal List",
+                      "readOnly": true,
+                      "destructive": false,
+                      "idempotent": true,
+                      "risk": "low",
+                      "approval": {
+                        "mode": "never",
+                        "reason": "Implemented local directory lister."
+                      },
+                      "evidence": {
+                        "required": true,
+                        "kinds": [
+                          "argument_keys",
+                          "content_preview"
+                        ],
+                        "maxPreviewChars": 1200
+                      },
+                      "provenance": {
+                        "kind": "local",
+                        "source": "nightguard-ai"
+                      }
+                    }
+                  }
+                }
+              ],
+              "learningItems": 0,
+              "memoriesWritten": 2,
+              "guardrails": [
+                {
+                  "guardrailId": "preserve-user-work",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+                },
+                {
+                  "guardrailId": "test-before-finish",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+                }
+              ]
+            },
+            "runtimeRunId": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+            "runtimeTraceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28"
+          },
+          {
+            "nodeId": "final",
+            "kind": "output",
+            "status": "succeeded",
+            "superstep": 2,
+            "startedAt": "2026-12-22T17:29:34.073Z",
+            "endedAt": "2026-12-22T17:29:34.073Z",
+            "input": {
+              "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+              "agentId": "nightguard-ai",
+              "sessionId": "nightguard-workflow-proof-1797960572043",
+              "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+              "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+              "toolResults": [
+                {
+                  "id": "recovered-1797960572987",
+                  "name": "terminal_list",
+                  "ok": true,
+                  "content": {
+                    "tool": "terminal_list",
+                    "status": "ok",
+                    "path": ".",
+                    "cwd": "D:\\NightGuard AI",
+                    "entries": [
+                      ".agents",
+                      ".env.example",
+                      ".gitignore",
+                      ".nightguard",
+                      ".npm-cache",
+                      ".npm-global",
+                      ".omega",
+                      ".tirion",
+                      "AGENTS.md",
+                      "README.md",
+                      "manual-runner.ts",
+                      "nightguard-report-generated.md",
+                      "nightguard-report.md",
+                      "node_modules",
+                      "omega.agent.json",
+                      "omega.blueprint.json",
+                      "omega.capabilities.json",
+                      "omega.eval.json",
+                      "omega.simulation.json",
+                      "omega.workflow.json",
+                      "package-lock.json",
+                      "package.json",
+                      "quickstart.ts",
+                      "scripts",
+                      "skills.ts",
+                      "src",
+                      "test-omega-integration.ts",
+                      "tests",
+                      "tools.ts",
+                      "tsconfig.json"
+                    ],
+                    "count": 30,
+                    "evidence": {
+                      "source": "nightguard-ai",
+                      "checkedAt": "2026-12-22T17:29:32.997Z"
+                    }
+                  },
+                  "metadata": {
+                    "durationMs": 1,
+                    "annotations": {
+                      "title": "Terminal List",
+                      "readOnly": true,
+                      "destructive": false,
+                      "idempotent": true,
+                      "risk": "low",
+                      "approval": {
+                        "mode": "never",
+                        "reason": "Implemented local directory lister."
+                      },
+                      "evidence": {
+                        "required": true,
+                        "kinds": [
+                          "argument_keys",
+                          "content_preview"
+                        ],
+                        "maxPreviewChars": 1200
+                      },
+                      "provenance": {
+                        "kind": "local",
+                        "source": "nightguard-ai"
+                      }
+                    }
+                  }
+                }
+              ],
+              "learningItems": 0,
+              "memoriesWritten": 2,
+              "guardrails": [
+                {
+                  "guardrailId": "preserve-user-work",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+                },
+                {
+                  "guardrailId": "test-before-finish",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+                }
+              ]
+            },
+            "output": {
+              "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+              "agentId": "nightguard-ai",
+              "sessionId": "nightguard-workflow-proof-1797960572043",
+              "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+              "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+              "toolResults": [
+                {
+                  "id": "recovered-1797960572987",
+                  "name": "terminal_list",
+                  "ok": true,
+                  "content": {
+                    "tool": "terminal_list",
+                    "status": "ok",
+                    "path": ".",
+                    "cwd": "D:\\NightGuard AI",
+                    "entries": [
+                      ".agents",
+                      ".env.example",
+                      ".gitignore",
+                      ".nightguard",
+                      ".npm-cache",
+                      ".npm-global",
+                      ".omega",
+                      ".tirion",
+                      "AGENTS.md",
+                      "README.md",
+                      "manual-runner.ts",
+                      "nightguard-report-generated.md",
+                      "nightguard-report.md",
+                      "node_modules",
+                      "omega.agent.json",
+                      "omega.blueprint.json",
+                      "omega.capabilities.json",
+                      "omega.eval.json",
+                      "omega.simulation.json",
+                      "omega.workflow.json",
+                      "package-lock.json",
+                      "package.json",
+                      "quickstart.ts",
+                      "scripts",
+                      "skills.ts",
+                      "src",
+                      "test-omega-integration.ts",
+                      "tests",
+                      "tools.ts",
+                      "tsconfig.json"
+                    ],
+                    "count": 30,
+                    "evidence": {
+                      "source": "nightguard-ai",
+                      "checkedAt": "2026-12-22T17:29:32.997Z"
+                    }
+                  },
+                  "metadata": {
+                    "durationMs": 1,
+                    "annotations": {
+                      "title": "Terminal List",
+                      "readOnly": true,
+                      "destructive": false,
+                      "idempotent": true,
+                      "risk": "low",
+                      "approval": {
+                        "mode": "never",
+                        "reason": "Implemented local directory lister."
+                      },
+                      "evidence": {
+                        "required": true,
+                        "kinds": [
+                          "argument_keys",
+                          "content_preview"
+                        ],
+                        "maxPreviewChars": 1200
+                      },
+                      "provenance": {
+                        "kind": "local",
+                        "source": "nightguard-ai"
+                      }
+                    }
+                  }
+                }
+              ],
+              "learningItems": 0,
+              "memoriesWritten": 2,
+              "guardrails": [
+                {
+                  "guardrailId": "preserve-user-work",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+                },
+                {
+                  "guardrailId": "test-before-finish",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "graphFingerprint": "43a9a7583606d1b4b40a2fbeb9fe0ddaa32bb40bc8e4dfd3ac2f9b84face0d31"
+    },
+    {
+      "id": "workflow_checkpoint_0b699b4d-900a-48d3-a243-9c842839e1d3",
+      "phase": "finished",
+      "superstep": 2,
+      "createdAt": "2026-12-22T17:29:34.073Z",
+      "completedNodeIds": [
+        "input",
+        "agent",
+        "final"
+      ],
+      "scheduledNodeIds": [
+        "input",
+        "agent",
+        "final"
+      ],
+      "matchedEdgeIds": [
+        "input-agent",
+        "agent-final"
+      ],
+      "nextNodeIds": [],
+      "state": {
+        "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+        "nodes": {
+          "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+          "agent": {
+            "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+            "agentId": "nightguard-ai",
+            "sessionId": "nightguard-workflow-proof-1797960572043",
+            "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+            "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+            "toolResults": [
+              {
+                "id": "recovered-1797960572987",
+                "name": "terminal_list",
+                "ok": true,
+                "content": {
+                  "tool": "terminal_list",
+                  "status": "ok",
+                  "path": ".",
+                  "cwd": "D:\\NightGuard AI",
+                  "entries": [
+                    ".agents",
+                    ".env.example",
+                    ".gitignore",
+                    ".nightguard",
+                    ".npm-cache",
+                    ".npm-global",
+                    ".omega",
+                    ".tirion",
+                    "AGENTS.md",
+                    "README.md",
+                    "manual-runner.ts",
+                    "nightguard-report-generated.md",
+                    "nightguard-report.md",
+                    "node_modules",
+                    "omega.agent.json",
+                    "omega.blueprint.json",
+                    "omega.capabilities.json",
+                    "omega.eval.json",
+                    "omega.simulation.json",
+                    "omega.workflow.json",
+                    "package-lock.json",
+                    "package.json",
+                    "quickstart.ts",
+                    "scripts",
+                    "skills.ts",
+                    "src",
+                    "test-omega-integration.ts",
+                    "tests",
+                    "tools.ts",
+                    "tsconfig.json"
+                  ],
+                  "count": 30,
+                  "evidence": {
+                    "source": "nightguard-ai",
+                    "checkedAt": "2026-12-22T17:29:32.997Z"
+                  }
+                },
+                "metadata": {
+                  "durationMs": 1,
+                  "annotations": {
+                    "title": "Terminal List",
+                    "readOnly": true,
+                    "destructive": false,
+                    "idempotent": true,
+                    "risk": "low",
+                    "approval": {
+                      "mode": "never",
+                      "reason": "Implemented local directory lister."
+                    },
+                    "evidence": {
+                      "required": true,
+                      "kinds": [
+                        "argument_keys",
+                        "content_preview"
+                      ],
+                      "maxPreviewChars": 1200
+                    },
+                    "provenance": {
+                      "kind": "local",
+                      "source": "nightguard-ai"
+                    }
+                  }
+                }
+              }
+            ],
+            "learningItems": 0,
+            "memoriesWritten": 2,
+            "guardrails": [
+              {
+                "guardrailId": "preserve-user-work",
+                "stage": "input",
+                "severity": "warn",
+                "action": "unenforced",
+                "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+              },
+              {
+                "guardrailId": "test-before-finish",
+                "stage": "input",
+                "severity": "warn",
+                "action": "unenforced",
+                "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+              }
+            ]
+          },
+          "final": {
+            "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+            "agentId": "nightguard-ai",
+            "sessionId": "nightguard-workflow-proof-1797960572043",
+            "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+            "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+            "toolResults": [
+              {
+                "id": "recovered-1797960572987",
+                "name": "terminal_list",
+                "ok": true,
+                "content": {
+                  "tool": "terminal_list",
+                  "status": "ok",
+                  "path": ".",
+                  "cwd": "D:\\NightGuard AI",
+                  "entries": [
+                    ".agents",
+                    ".env.example",
+                    ".gitignore",
+                    ".nightguard",
+                    ".npm-cache",
+                    ".npm-global",
+                    ".omega",
+                    ".tirion",
+                    "AGENTS.md",
+                    "README.md",
+                    "manual-runner.ts",
+                    "nightguard-report-generated.md",
+                    "nightguard-report.md",
+                    "node_modules",
+                    "omega.agent.json",
+                    "omega.blueprint.json",
+                    "omega.capabilities.json",
+                    "omega.eval.json",
+                    "omega.simulation.json",
+                    "omega.workflow.json",
+                    "package-lock.json",
+                    "package.json",
+                    "quickstart.ts",
+                    "scripts",
+                    "skills.ts",
+                    "src",
+                    "test-omega-integration.ts",
+                    "tests",
+                    "tools.ts",
+                    "tsconfig.json"
+                  ],
+                  "count": 30,
+                  "evidence": {
+                    "source": "nightguard-ai",
+                    "checkedAt": "2026-12-22T17:29:32.997Z"
+                  }
+                },
+                "metadata": {
+                  "durationMs": 1,
+                  "annotations": {
+                    "title": "Terminal List",
+                    "readOnly": true,
+                    "destructive": false,
+                    "idempotent": true,
+                    "risk": "low",
+                    "approval": {
+                      "mode": "never",
+                      "reason": "Implemented local directory lister."
+                    },
+                    "evidence": {
+                      "required": true,
+                      "kinds": [
+                        "argument_keys",
+                        "content_preview"
+                      ],
+                      "maxPreviewChars": 1200
+                    },
+                    "provenance": {
+                      "kind": "local",
+                      "source": "nightguard-ai"
+                    }
+                  }
+                }
+              }
+            ],
+            "learningItems": 0,
+            "memoriesWritten": 2,
+            "guardrails": [
+              {
+                "guardrailId": "preserve-user-work",
+                "stage": "input",
+                "severity": "warn",
+                "action": "unenforced",
+                "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+              },
+              {
+                "guardrailId": "test-before-finish",
+                "stage": "input",
+                "severity": "warn",
+                "action": "unenforced",
+                "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+              }
+            ]
+          }
+        },
+        "steps": [
+          {
+            "nodeId": "input",
+            "kind": "input",
+            "status": "succeeded",
+            "superstep": 0,
+            "startedAt": "2026-12-22T17:29:32.048Z",
+            "endedAt": "2026-12-22T17:29:32.050Z",
+            "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+            "output": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries."
+          },
+          {
+            "nodeId": "agent",
+            "kind": "agent",
+            "status": "succeeded",
+            "superstep": 1,
+            "startedAt": "2026-12-22T17:29:32.060Z",
+            "endedAt": "2026-12-22T17:29:34.068Z",
+            "input": "Inspect the repository root at D:\\NightGuard AI. Call terminal_list with cwd \"D:\\NightGuard AI\" and path \".\" to list the root entries. Then summarize the actual entry count and name at least five entries.",
+            "output": {
+              "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+              "agentId": "nightguard-ai",
+              "sessionId": "nightguard-workflow-proof-1797960572043",
+              "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+              "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+              "toolResults": [
+                {
+                  "id": "recovered-1797960572987",
+                  "name": "terminal_list",
+                  "ok": true,
+                  "content": {
+                    "tool": "terminal_list",
+                    "status": "ok",
+                    "path": ".",
+                    "cwd": "D:\\NightGuard AI",
+                    "entries": [
+                      ".agents",
+                      ".env.example",
+                      ".gitignore",
+                      ".nightguard",
+                      ".npm-cache",
+                      ".npm-global",
+                      ".omega",
+                      ".tirion",
+                      "AGENTS.md",
+                      "README.md",
+                      "manual-runner.ts",
+                      "nightguard-report-generated.md",
+                      "nightguard-report.md",
+                      "node_modules",
+                      "omega.agent.json",
+                      "omega.blueprint.json",
+                      "omega.capabilities.json",
+                      "omega.eval.json",
+                      "omega.simulation.json",
+                      "omega.workflow.json",
+                      "package-lock.json",
+                      "package.json",
+                      "quickstart.ts",
+                      "scripts",
+                      "skills.ts",
+                      "src",
+                      "test-omega-integration.ts",
+                      "tests",
+                      "tools.ts",
+                      "tsconfig.json"
+                    ],
+                    "count": 30,
+                    "evidence": {
+                      "source": "nightguard-ai",
+                      "checkedAt": "2026-12-22T17:29:32.997Z"
+                    }
+                  },
+                  "metadata": {
+                    "durationMs": 1,
+                    "annotations": {
+                      "title": "Terminal List",
+                      "readOnly": true,
+                      "destructive": false,
+                      "idempotent": true,
+                      "risk": "low",
+                      "approval": {
+                        "mode": "never",
+                        "reason": "Implemented local directory lister."
+                      },
+                      "evidence": {
+                        "required": true,
+                        "kinds": [
+                          "argument_keys",
+                          "content_preview"
+                        ],
+                        "maxPreviewChars": 1200
+                      },
+                      "provenance": {
+                        "kind": "local",
+                        "source": "nightguard-ai"
+                      }
+                    }
+                  }
+                }
+              ],
+              "learningItems": 0,
+              "memoriesWritten": 2,
+              "guardrails": [
+                {
+                  "guardrailId": "preserve-user-work",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+                },
+                {
+                  "guardrailId": "test-before-finish",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+                }
+              ]
+            },
+            "runtimeRunId": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+            "runtimeTraceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28"
+          },
+          {
+            "nodeId": "final",
+            "kind": "output",
+            "status": "succeeded",
+            "superstep": 2,
+            "startedAt": "2026-12-22T17:29:34.073Z",
+            "endedAt": "2026-12-22T17:29:34.073Z",
+            "input": {
+              "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+              "agentId": "nightguard-ai",
+              "sessionId": "nightguard-workflow-proof-1797960572043",
+              "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+              "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+              "toolResults": [
+                {
+                  "id": "recovered-1797960572987",
+                  "name": "terminal_list",
+                  "ok": true,
+                  "content": {
+                    "tool": "terminal_list",
+                    "status": "ok",
+                    "path": ".",
+                    "cwd": "D:\\NightGuard AI",
+                    "entries": [
+                      ".agents",
+                      ".env.example",
+                      ".gitignore",
+                      ".nightguard",
+                      ".npm-cache",
+                      ".npm-global",
+                      ".omega",
+                      ".tirion",
+                      "AGENTS.md",
+                      "README.md",
+                      "manual-runner.ts",
+                      "nightguard-report-generated.md",
+                      "nightguard-report.md",
+                      "node_modules",
+                      "omega.agent.json",
+                      "omega.blueprint.json",
+                      "omega.capabilities.json",
+                      "omega.eval.json",
+                      "omega.simulation.json",
+                      "omega.workflow.json",
+                      "package-lock.json",
+                      "package.json",
+                      "quickstart.ts",
+                      "scripts",
+                      "skills.ts",
+                      "src",
+                      "test-omega-integration.ts",
+                      "tests",
+                      "tools.ts",
+                      "tsconfig.json"
+                    ],
+                    "count": 30,
+                    "evidence": {
+                      "source": "nightguard-ai",
+                      "checkedAt": "2026-12-22T17:29:32.997Z"
+                    }
+                  },
+                  "metadata": {
+                    "durationMs": 1,
+                    "annotations": {
+                      "title": "Terminal List",
+                      "readOnly": true,
+                      "destructive": false,
+                      "idempotent": true,
+                      "risk": "low",
+                      "approval": {
+                        "mode": "never",
+                        "reason": "Implemented local directory lister."
+                      },
+                      "evidence": {
+                        "required": true,
+                        "kinds": [
+                          "argument_keys",
+                          "content_preview"
+                        ],
+                        "maxPreviewChars": 1200
+                      },
+                      "provenance": {
+                        "kind": "local",
+                        "source": "nightguard-ai"
+                      }
+                    }
+                  }
+                }
+              ],
+              "learningItems": 0,
+              "memoriesWritten": 2,
+              "guardrails": [
+                {
+                  "guardrailId": "preserve-user-work",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+                },
+                {
+                  "guardrailId": "test-before-finish",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+                }
+              ]
+            },
+            "output": {
+              "id": "run_3842332e-1658-4895-ba39-9f4d25371fc8",
+              "agentId": "nightguard-ai",
+              "sessionId": "nightguard-workflow-proof-1797960572043",
+              "traceId": "trace_eedd0415-4f77-411c-8255-b81a67b46d28",
+              "content": "The repository root at D:\\NightGuard AI contains 30 entries. Some of these entries include:\n1. `.agents`\n2. `.env.example`\n3. `.gitignore`\n4. `.nightguard`\n5. `.npm-cache`\n\nThis summary provides a quick overview of the files and directories present at the repository's root.",
+              "toolResults": [
+                {
+                  "id": "recovered-1797960572987",
+                  "name": "terminal_list",
+                  "ok": true,
+                  "content": {
+                    "tool": "terminal_list",
+                    "status": "ok",
+                    "path": ".",
+                    "cwd": "D:\\NightGuard AI",
+                    "entries": [
+                      ".agents",
+                      ".env.example",
+                      ".gitignore",
+                      ".nightguard",
+                      ".npm-cache",
+                      ".npm-global",
+                      ".omega",
+                      ".tirion",
+                      "AGENTS.md",
+                      "README.md",
+                      "manual-runner.ts",
+                      "nightguard-report-generated.md",
+                      "nightguard-report.md",
+                      "node_modules",
+                      "omega.agent.json",
+                      "omega.blueprint.json",
+                      "omega.capabilities.json",
+                      "omega.eval.json",
+                      "omega.simulation.json",
+                      "omega.workflow.json",
+                      "package-lock.json",
+                      "package.json",
+                      "quickstart.ts",
+                      "scripts",
+                      "skills.ts",
+                      "src",
+                      "test-omega-integration.ts",
+                      "tests",
+                      "tools.ts",
+                      "tsconfig.json"
+                    ],
+                    "count": 30,
+                    "evidence": {
+                      "source": "nightguard-ai",
+                      "checkedAt": "2026-12-22T17:29:32.997Z"
+                    }
+                  },
+                  "metadata": {
+                    "durationMs": 1,
+                    "annotations": {
+                      "title": "Terminal List",
+                      "readOnly": true,
+                      "destructive": false,
+                      "idempotent": true,
+                      "risk": "low",
+                      "approval": {
+                        "mode": "never",
+                        "reason": "Implemented local directory lister."
+                      },
+                      "evidence": {
+                        "required": true,
+                        "kinds": [
+                          "argument_keys",
+                          "content_preview"
+                        ],
+                        "maxPreviewChars": 1200
+                      },
+                      "provenance": {
+                        "kind": "local",
+                        "source": "nightguard-ai"
+                      }
+                    }
+                  }
+                }
+              ],
+              "learningItems": 0,
+              "memoriesWritten": 2,
+              "guardrails": [
+                {
+                  "guardrailId": "preserve-user-work",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"preserve-user-work\" guardrail: attach one by id or set builtin."
+                },
+                {
+                  "guardrailId": "test-before-finish",
+                  "stage": "input",
+                  "severity": "warn",
+                  "action": "unenforced",
+                  "reason": "No check enforces the \"test-before-finish\" guardrail: attach one by id or set builtin."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "graphFingerprint": "43a9a7583606d1b4b40a2fbeb9fe0ddaa32bb40bc8e4dfd3ac2f9b84face0d31"
+    }
+  ]
+}

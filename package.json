@@ -1,0 +1,34 @@
+{
+  "name": "nightguard-ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/cli.ts . --repeats 3",
+    "agent": "tsx quickstart.ts",
+    "nightguard": "tsx src/cli.ts",
+    "test": "node --import tsx --test tests/unit/*.test.ts tests/e2e/*.test.ts",
+    "test:unit": "node --import tsx --test tests/unit/*.test.ts",
+    "test:e2e": "node --import tsx --test tests/e2e/*.test.ts",
+    "test:demo": "node --import tsx --test tests/nightguard-demo.test.ts",
+    "test:fixture": "node --import tsx --test tests/repair-fixture.test.ts",
+    "typecheck": "tsc --noEmit",
+    "validate": "omega validate --spec omega.agent.json --json",
+    "workflow": "omega workflow run omega.workflow.json --input \"hello\" --json",
+    "framework": "omega framework check .omega/framework/*/omega.framework.json --json",
+    "check:scaffold": "tsx scripts/check-scaffold.ts",
+    "prepack": "npm run check:scaffold",
+    "agent:manual": "tsx manual-runner.ts",
+    "dashboard:server": "tsx src/server.ts",
+    "dashboard:dev": "npm --prefix dashboard run dev",
+    "dashboard:build": "npm --prefix dashboard run build",
+    "dashboard:typecheck": "npm --prefix dashboard run typecheck"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

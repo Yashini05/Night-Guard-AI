@@ -1,0 +1,437 @@
+{
+  "files": [
+    {
+      "artifactId": "agent_spec_nightguard-ai-json",
+      "fingerprint": "fnv1a64:8a4dbc83009a5820",
+      "id": "nightguard-ai",
+      "kind": "agent_spec",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightguard-ai",
+            "kind": "agent_spec"
+          }
+        }
+      },
+      "path": ".omega/framework/nightguard-ai/agents/nightguard-ai.json",
+      "uri": "omega://framework/nightguard-ai-framework/agents/nightguard-ai.json"
+    },
+    {
+      "artifactId": "workflow_nightguard-ai-workflow-json",
+      "fingerprint": "fnv1a64:286e867de443b020",
+      "id": "nightguard-ai-workflow",
+      "kind": "workflow",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightguard-ai-workflow",
+            "kind": "workflow"
+          }
+        }
+      },
+      "path": ".omega/framework/nightguard-ai/workflows/nightguard-ai-workflow.json",
+      "uri": "omega://framework/nightguard-ai-framework/workflows/nightguard-ai-workflow.json"
+    },
+    {
+      "artifactId": "eval_nightguard-ai-framework-nightguard-ai-agent-eval-json",
+      "fingerprint": "fnv1a64:44324fe5e6fc88aa",
+      "id": "nightguard-ai-framework-nightguard-ai-agent-eval",
+      "kind": "eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightguard-ai-framework-nightguard-ai-agent-eval",
+            "kind": "eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/nightguard-ai/evals/nightguard-ai-framework-nightguard-ai-agent-eval.json",
+      "uri": "omega://framework/nightguard-ai-framework/evals/nightguard-ai-framework-nightguard-ai-agent-eval.json"
+    },
+    {
+      "artifactId": "eval_nightguard-ai-framework-nightguard-ai-workflow-workflow-eval-json",
+      "fingerprint": "fnv1a64:9eab1fc908919156",
+      "id": "nightguard-ai-framework-nightguard-ai-workflow-workflow-eval",
+      "kind": "workflow_eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightguard-ai-framework-nightguard-ai-workflow-workflow-eval",
+            "kind": "workflow_eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/nightguard-ai/workflow-evals/nightguard-ai-framework-nightguard-ai-workflow-workflow-eval.json",
+      "uri": "omega://framework/nightguard-ai-framework/workflow-evals/nightguard-ai-framework-nightguard-ai-workflow-workflow-eval.json"
+    },
+    {
+      "artifactId": "custom_nightguard-ai-framework-nightguard-ai-agent-optimization-json",
+      "fingerprint": "fnv1a64:12ce7a3780c35889",
+      "id": "nightguard-ai-framework-nightguard-ai-agent-optimization",
+      "kind": "agent_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightguard-ai-framework-nightguard-ai-agent-optimization",
+            "kind": "agent_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/nightguard-ai/optimizations/nightguard-ai-framework-nightguard-ai-agent-optimization.json",
+      "uri": "omega://framework/nightguard-ai-framework/optimizations/nightguard-ai-framework-nightguard-ai-agent-optimization.json"
+    },
+    {
+      "artifactId": "custom_nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization-json",
+      "fingerprint": "fnv1a64:7659356283f1cd76",
+      "id": "nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization",
+      "kind": "workflow_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization",
+            "kind": "workflow_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/nightguard-ai/optimizations/nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization.json",
+      "uri": "omega://framework/nightguard-ai-framework/optimizations/nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization.json"
+    }
+  ],
+  "id": "nightguard-ai-framework",
+  "metadata": {
+    "category": "engineering",
+    "omega": {
+      "framework": {
+        "agents": 1,
+        "bundleId": "nightguard-ai-framework",
+        "evalSuites": 1,
+        "files": 6,
+        "manifest": "omega.framework",
+        "optimizationPlans": 2,
+        "releaseArtifacts": 6,
+        "releaseCommandPlan": {
+          "bundleId": "nightguard-ai-framework",
+          "command": "omega",
+          "commands": [
+            {
+              "args": [
+                "omega",
+                "framework",
+                "check",
+                ".omega/framework/nightguard-ai/omega.framework.json",
+                "--json"
+              ],
+              "id": "nightguard-ai-framework-framework-check",
+              "label": "Check framework bundle",
+              "metadata": {
+                "bundleId": "nightguard-ai-framework",
+                "kind": "framework_check"
+              },
+              "produces": [
+                ".omega/framework/nightguard-ai-framework.framework-check.json"
+              ],
+              "stdoutPath": ".omega/framework/nightguard-ai-framework.framework-check.json"
+            },
+            {
+              "args": [
+                "omega",
+                "eval",
+                "--spec",
+                ".omega/framework/nightguard-ai/agents/nightguard-ai.json",
+                "--suite",
+                ".omega/framework/nightguard-ai/evals/nightguard-ai-framework-nightguard-ai-agent-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightguard-ai/agents/nightguard-ai.json",
+                ".omega/framework/nightguard-ai/evals/nightguard-ai-framework-nightguard-ai-agent-eval.json"
+              ],
+              "id": "nightguard-ai-framework-nightguard-ai-agent-eval-eval",
+              "label": "Run agent eval nightguard-ai-framework-nightguard-ai-agent-eval",
+              "metadata": {
+                "agentId": "nightguard-ai",
+                "bundleId": "nightguard-ai-framework",
+                "evalSuiteId": "nightguard-ai-framework-nightguard-ai-agent-eval",
+                "kind": "agent_eval"
+              },
+              "produces": [
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-agent-eval.eval.json"
+              ],
+              "stdoutPath": ".omega/framework/nightguard-ai-framework-nightguard-ai-agent-eval.eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "workflow",
+                "eval",
+                ".omega/framework/nightguard-ai/workflows/nightguard-ai-workflow.json",
+                "--suite",
+                ".omega/framework/nightguard-ai/workflow-evals/nightguard-ai-framework-nightguard-ai-workflow-workflow-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightguard-ai/workflows/nightguard-ai-workflow.json",
+                ".omega/framework/nightguard-ai/workflow-evals/nightguard-ai-framework-nightguard-ai-workflow-workflow-eval.json"
+              ],
+              "id": "nightguard-ai-framework-nightguard-ai-workflow-workflow-eval-workflow-eval",
+              "label": "Run workflow eval nightguard-ai-framework-nightguard-ai-workflow-workflow-eval",
+              "metadata": {
+                "bundleId": "nightguard-ai-framework",
+                "evalSuiteId": "nightguard-ai-framework-nightguard-ai-workflow-workflow-eval",
+                "kind": "workflow_eval",
+                "workflowId": "nightguard-ai-workflow"
+              },
+              "produces": [
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-workflow-workflow-eval.workflow-eval.json"
+              ],
+              "stdoutPath": ".omega/framework/nightguard-ai-framework-nightguard-ai-workflow-workflow-eval.workflow-eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "optimize",
+                "--plan",
+                ".omega/framework/nightguard-ai/optimizations/nightguard-ai-framework-nightguard-ai-agent-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightguard-ai/optimizations/nightguard-ai-framework-nightguard-ai-agent-optimization.json"
+              ],
+              "id": "nightguard-ai-framework-nightguard-ai-agent-optimization-optimization",
+              "label": "Run agent optimization nightguard-ai-framework-nightguard-ai-agent-optimization",
+              "metadata": {
+                "bundleId": "nightguard-ai-framework",
+                "kind": "agent_optimization",
+                "optimizationPlanId": "nightguard-ai-framework-nightguard-ai-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-agent-optimization.optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/nightguard-ai-framework-nightguard-ai-agent-optimization.optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "workflow",
+                "optimize",
+                "--plan",
+                ".omega/framework/nightguard-ai/optimizations/nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightguard-ai/optimizations/nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization.json"
+              ],
+              "id": "nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization-optimization",
+              "label": "Run workflow optimization nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization",
+              "metadata": {
+                "bundleId": "nightguard-ai-framework",
+                "kind": "workflow_optimization",
+                "optimizationPlanId": "nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization"
+              },
+              "produces": [
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization.workflow-optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization.workflow-optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/nightguard-ai/agents/nightguard-ai.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/nightguard-ai-framework.framework-check.json",
+                "--eval-result",
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-agent-eval.eval.json",
+                "--optimization-result",
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-agent-optimization.optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightguard-ai/agents/nightguard-ai.json",
+                ".omega/framework/nightguard-ai-framework.framework-check.json",
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-agent-eval.eval.json",
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-agent-optimization.optimization.json"
+              ],
+              "id": "nightguard-ai-framework-nightguard-ai-agent-optimization-release",
+              "label": "Create governed agent release nightguard-ai",
+              "metadata": {
+                "agentId": "nightguard-ai",
+                "bundleId": "nightguard-ai-framework",
+                "kind": "agent_release",
+                "optimizationPlanId": "nightguard-ai-framework-nightguard-ai-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-agent-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/nightguard-ai-framework-nightguard-ai-agent-optimization.release.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/nightguard-ai/agents/nightguard-ai.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-workflow-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireWorkflowEvalPass\":true,\"requireWorkflowOptimizationEvidence\":true,\"requireWorkflowCommunicationProfileEvidence\":false,\"requireWorkflowCommunicationPolicyEvidence\":false,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/nightguard-ai-framework.framework-check.json",
+                "--workflow-eval-result",
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-workflow-workflow-eval.workflow-eval.json",
+                "--workflow-optimization-result",
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization.workflow-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightguard-ai/agents/nightguard-ai.json",
+                ".omega/framework/nightguard-ai-framework.framework-check.json",
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-workflow-workflow-eval.workflow-eval.json",
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization.workflow-optimization.json"
+              ],
+              "id": "nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization-release",
+              "label": "Create governed workflow release nightguard-ai-workflow",
+              "metadata": {
+                "agentId": "nightguard-ai",
+                "autoWorkflowCommunicationPolicy": false,
+                "bundleId": "nightguard-ai-framework",
+                "kind": "workflow_release",
+                "optimizationPlanId": "nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization",
+                "protocolEvolutionRequired": false,
+                "workflowId": "nightguard-ai-workflow"
+              },
+              "produces": [
+                ".omega/framework/nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization.release.json"
+            }
+          ],
+          "id": "nightguard-ai-framework-release-command-plan",
+          "stores": {
+            "releaseStore": ".omega/releases.json",
+            "workflowCommunicationPolicyStore": ".omega/workflow-communication-policies.json"
+          }
+        },
+        "source": "@omega/core/framework",
+        "workflowEvalSuites": 1,
+        "workflows": 1
+      }
+    },
+    "omegaSchemaArtifactKind": "framework_bundle",
+    "omegaSchemaVersion": "2026-05-25",
+    "signals": [
+      "terminal"
+    ],
+    "source": "omega.init"
+  },
+  "name": "NightGuard AI Framework Bundle",
+  "releaseArtifacts": [
+    {
+      "fingerprint": "fnv1a64:8a4dbc83009a5820",
+      "id": "agent_spec_nightguard-ai-json",
+      "kind": "agent_spec",
+      "metadata": {
+        "agentId": "nightguard-ai",
+        "omega": {
+          "framework": {
+            "bundleId": "nightguard-ai-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/nightguard-ai-framework/agents/nightguard-ai.json"
+    },
+    {
+      "fingerprint": "fnv1a64:286e867de443b020",
+      "id": "workflow_nightguard-ai-workflow-json",
+      "kind": "workflow",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightguard-ai-framework",
+            "contentType": "application/json"
+          }
+        },
+        "workflowId": "nightguard-ai-workflow"
+      },
+      "uri": "omega://framework/nightguard-ai-framework/workflows/nightguard-ai-workflow.json"
+    },
+    {
+      "fingerprint": "fnv1a64:44324fe5e6fc88aa",
+      "id": "eval_nightguard-ai-framework-nightguard-ai-agent-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "nightguard-ai-framework-nightguard-ai-agent-eval",
+        "evaluator": "agent",
+        "omega": {
+          "framework": {
+            "bundleId": "nightguard-ai-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/nightguard-ai-framework/evals/nightguard-ai-framework-nightguard-ai-agent-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:9eab1fc908919156",
+      "id": "eval_nightguard-ai-framework-nightguard-ai-workflow-workflow-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "nightguard-ai-framework-nightguard-ai-workflow-workflow-eval",
+        "evaluator": "workflow",
+        "omega": {
+          "framework": {
+            "bundleId": "nightguard-ai-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/nightguard-ai-framework/workflow-evals/nightguard-ai-framework-nightguard-ai-workflow-workflow-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:e1b6af4af47b401c",
+      "id": "custom_nightguard-ai-framework-nightguard-ai-agent-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightguard-ai-framework",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "nightguard-ai-framework-nightguard-ai-agent-optimization",
+        "optimizer": "agent"
+      },
+      "uri": "omega://framework/nightguard-ai-framework/optimizations/nightguard-ai-framework-nightguard-ai-agent-optimization.json"
+    },
+    {
+      "fingerprint": "fnv1a64:3364f60eb1b7ac17",
+      "id": "custom_nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightguard-ai-framework",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization",
+        "optimizer": "workflow"
+      },
+      "uri": "omega://framework/nightguard-ai-framework/optimizations/nightguard-ai-framework-nightguard-ai-workflow-workflow-optimization.json"
+    }
+  ]
+}
